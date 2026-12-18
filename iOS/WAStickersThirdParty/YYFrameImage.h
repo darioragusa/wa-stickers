@@ -12,11 +12,11 @@
 #import <UIKit/UIKit.h>
 
 #if __has_include(<YYImage/YYImage.h>)
-#import <YYImage/YYAnimatedImageView.h>
+#import <YYImage/YYAnimatedImage.h>
 #elif __has_include(<YYWebImage/YYImage.h>)
-#import <YYWebImage/YYAnimatedImageView.h>
+#import <YYWebImage/YYAnimatedImage.h>
 #else
-#import "YYAnimatedImageView.h"
+#import "YYAnimatedImage.h"
 #endif
 
 NS_ASSUME_NONNULL_BEGIN
@@ -41,7 +41,7 @@ NS_ASSUME_NONNULL_BEGIN
 /**
  Create a frame animated image from files.
  
- @param paths            An array of NSString objects, contains the full or 
+ @param paths            An array of NSString objects, contains the full or
                          partial path to each image file.
                          e.g. @[@"/ani/1.png",@"/ani/2.png",@"/ani/3.png"]
  

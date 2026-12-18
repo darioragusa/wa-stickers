@@ -219,7 +219,10 @@ enum StickerImageImporter {
     static func trayPNG(_ url: URL) throws -> Data {
         let accessing = url.startAccessingSecurityScopedResource()
         defer { if accessing { url.stopAccessingSecurityScopedResource() } }
-        let input = try Data(contentsOf: url)
+        return try trayPNG(Data(contentsOf: url))
+    }
+
+    static func trayPNG(_ input: Data) throws -> Data {
         guard let image = UIImage(data: input), image.size.width > 0, image.size.height > 0 else { throw LibraryError.unsupportedMedia }
         if isCompliantPNG(input, image: image, size: Limits.TrayImageDimensions,
                           maximumBytes: Limits.MaxTrayImageFileSize, isTray: true) { return input }
@@ -236,7 +239,10 @@ enum StickerImageImporter {
         let accessing = url.startAccessingSecurityScopedResource()
         defer { if accessing { url.stopAccessingSecurityScopedResource() } }
         if animated { return (try await AnimatedStickerImporter.load(url), .webp) }
-        let input = try Data(contentsOf: url)
+        return try load(Data(contentsOf: url), caption: caption)
+    }
+
+    static func load(_ input: Data, caption: String = "") throws -> (Data, ImageDataExtension) {
         guard let image = UIImage(data: input) else { throw LibraryError.unsupportedMedia }
         // Keep compliant, unmodified PNGs byte-for-byte; other formats still need conversion.
         if caption.isEmpty, isCompliantPNG(input, image: image, size: Limits.ImageDimensions,

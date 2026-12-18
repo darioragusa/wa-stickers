@@ -12,11 +12,11 @@
 #import <UIKit/UIKit.h>
 
 #if __has_include(<YYImage/YYImage.h>)
-#import <YYImage/YYAnimatedImageView.h>
+#import <YYImage/YYAnimatedImage.h>
 #elif __has_include(<YYWebImage/YYImage.h>)
-#import <YYWebImage/YYAnimatedImageView.h>
+#import <YYWebImage/YYAnimatedImage.h>
 #else
-#import "YYAnimatedImageView.h"
+#import "YYAnimatedImage.h"
 #endif
 
 NS_ASSUME_NONNULL_BEGIN
@@ -74,7 +74,7 @@ NS_ASSUME_NONNULL_BEGIN
      The rectangle should not outside the image's bounds. The objects in this array
      should be created with [NSValue valueWithCGRect:].
  
- @param frameDurations The sprite sheet image frame's durations in seconds. 
+ @param frameDurations The sprite sheet image frame's durations in seconds.
      The objects in this array should be NSNumber.
  
  @param loopCount      Animation loop count, 0 means infinite looping.

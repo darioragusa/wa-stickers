@@ -17,17 +17,17 @@ FOUNDATION_EXPORT const unsigned char YYImageVersionString[];
 #import <YYImage/YYFrameImage.h>
 #import <YYImage/YYSpriteSheetImage.h>
 #import <YYImage/YYImageCoder.h>
-#import <YYImage/YYAnimatedImageView.h>
+#import <YYImage/YYAnimatedImage.h>
 #elif __has_include(<YYWebImage/YYImage.h>)
 #import <YYWebImage/YYFrameImage.h>
 #import <YYWebImage/YYSpriteSheetImage.h>
 #import <YYWebImage/YYImageCoder.h>
-#import <YYWebImage/YYAnimatedImageView.h>
+#import <YYWebImage/YYAnimatedImage.h>
 #else
 #import "YYFrameImage.h"
 #import "YYSpriteSheetImage.h"
 #import "YYImageCoder.h"
-#import "YYAnimatedImageView.h"
+#import "YYAnimatedImage.h"
 #endif
 
 NS_ASSUME_NONNULL_BEGIN
@@ -37,10 +37,10 @@ NS_ASSUME_NONNULL_BEGIN
  A YYImage object is a high-level way to display animated image data.
  
  @discussion It is a fully compatible `UIImage` subclass. It extends the UIImage
- to support animated WebP, APNG and GIF format image data decoding. It also 
+ to support animated WebP, APNG and GIF format image data decoding. It also
  support NSCoding protocol to archive and unarchive multi-frame image data.
  
- If the image is created from multi-frame image data, and you want to play the 
+ If the image is created from multi-frame image data, and you want to play the
  animation, try replace UIImageView with `YYAnimatedImageView`.
  
  Sample Code:
@@ -78,7 +78,7 @@ NS_ASSUME_NONNULL_BEGIN
 /**
  Preload all frame image to memory.
  
- @discussion Set this property to `YES` will block the calling thread to decode 
+ @discussion Set this property to `YES` will block the calling thread to decode
  all animation frame image to memory, set to `NO` will release the preloaded frames.
  If the image is shared by lots of image views (such as emoticon), preload all
  frames will reduce the CPU cost.
