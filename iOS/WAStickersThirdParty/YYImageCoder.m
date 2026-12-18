@@ -16,6 +16,7 @@
 #import <Accelerate/Accelerate.h>
 #import <QuartzCore/QuartzCore.h>
 #import <MobileCoreServices/MobileCoreServices.h>
+#import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 #import <AssetsLibrary/AssetsLibrary.h>
 #import <objc/runtime.h>
 #import <pthread.h>
@@ -24,20 +25,20 @@
 
 
 #ifndef YYIMAGE_WEBP_ENABLED
-#if __has_include(<webp/decode.h>) && __has_include(<webp/encode.h>) && \
-    __has_include(<webp/demux.h>)  && __has_include(<webp/mux.h>)
+#if __has_include(<WebP/decode.h>) && __has_include(<WebP/encode.h>) && \
+    __has_include(<WebP/demux.h>)  && __has_include(<WebP/mux.h>)
 #define YYIMAGE_WEBP_ENABLED 1
-#import <webp/decode.h>
-#import <webp/encode.h>
-#import <webp/demux.h>
-#import <webp/mux.h>
-#elif __has_include("webp/decode.h") && __has_include("webp/encode.h") && \
-      __has_include("webp/demux.h")  && __has_include("webp/mux.h")
+#import <WebP/decode.h>
+#import <WebP/encode.h>
+#import <WebP/demux.h>
+#import <WebP/mux.h>
+#elif __has_include("WebP/decode.h") && __has_include("WebP/encode.h") && \
+      __has_include("WebP/demux.h")  && __has_include("WebP/mux.h")
 #define YYIMAGE_WEBP_ENABLED 1
-#import "webp/decode.h"
-#import "webp/encode.h"
-#import "webp/demux.h"
-#import "webp/mux.h"
+#import "WebP/decode.h"
+#import "WebP/encode.h"
+#import "WebP/demux.h"
+#import "WebP/mux.h"
 #else
 #define YYIMAGE_WEBP_ENABLED 0
 #endif
@@ -125,7 +126,7 @@ static inline uint32_t yy_swap_endian_uint32(uint32_t value) {
  frame data        (x) frame data for this frame (same as 'IDAT')
  
  ===============================================================================
- `dispose_op` specifies how the output buffer should be changed at the end of the delay 
+ `dispose_op` specifies how the output buffer should be changed at the end of the delay
  (before rendering the next frame).
  
  * NONE: no disposal is done on this frame before rendering the next; the contents
@@ -139,7 +140,7 @@ static inline uint32_t yy_swap_endian_uint32(uint32_t value) {
  content, or whether it should completely replace its region in the output buffer.
  
  * SOURCE: all color components of the frame, including alpha, overwrite the current contents
-    of the frame's output buffer region. 
+    of the frame's output buffer region.
  * OVER: the frame should be composited onto the output buffer based on its alpha,
     using a simple OVER operation as described in the "Alpha Channel Processing" section
     of the PNG specification
@@ -641,7 +642,7 @@ static inline CGFloat YYImageDegreesToRadians(CGFloat degrees) {
     return degrees * M_PI / 180;
 }
 
-CGColorSpaceRef YYCGColorSpaceGetDeviceRGB() {
+CGColorSpaceRef YYCGColorSpaceGetDeviceRGB(void) {
     static CGColorSpaceRef space;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
@@ -650,7 +651,7 @@ CGColorSpaceRef YYCGColorSpaceGetDeviceRGB() {
     return space;
 }
 
-CGColorSpaceRef YYCGColorSpaceGetDeviceGray() {
+CGColorSpaceRef YYCGColorSpaceGetDeviceGray(void) {
     static CGColorSpaceRef space;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
@@ -706,7 +707,7 @@ static BOOL YYCGImageDecodeToBitmapBufferWithAnyFormat(CGImageRef srcImage, vIma
     srcFormat.bitsPerComponent = (uint32_t)CGImageGetBitsPerComponent(srcImage);
     srcFormat.bitsPerPixel = (uint32_t)CGImageGetBitsPerPixel(srcImage);
     srcFormat.colorSpace = CGImageGetColorSpace(srcImage);
-    srcFormat.bitmapInfo = CGImageGetBitmapInfo(srcImage) | CGImageGetAlphaInfo(srcImage);
+    srcFormat.bitmapInfo = CGImageGetBitmapInfo(srcImage) | (CGBitmapInfo)CGImageGetAlphaInfo(srcImage);
     
     convertor = vImageConverter_CreateWithCGImageFormat(&srcFormat, destFormat, NULL, kvImageNoFlags, NULL);
     if (!convertor) goto fail;
@@ -872,7 +873,7 @@ CGImageRef YYCGImageCreateDecodedCopy(CGImageRef imageRef, BOOL decodeForDisplay
     if (width == 0 || height == 0) return NULL;
     
     if (decodeForDisplay) { //decode with redraw (may lose some precision)
-        CGImageAlphaInfo alphaInfo = CGImageGetAlphaInfo(imageRef) & kCGBitmapAlphaInfoMask;
+        CGImageAlphaInfo alphaInfo = (CGImageAlphaInfo)((CGBitmapInfo)CGImageGetAlphaInfo(imageRef) & kCGBitmapAlphaInfoMask);
         BOOL hasAlpha = NO;
         if (alphaInfo == kCGImageAlphaPremultipliedLast ||
             alphaInfo == kCGImageAlphaPremultipliedFirst ||
@@ -925,7 +926,7 @@ CGImageRef YYCGImageCreateAffineTransformCopy(CGImageRef imageRef, CGAffineTrans
     CGDataProviderRef tmpProvider = NULL, destProvider = NULL;
     CGImageRef tmpImage = NULL, destImage = NULL;
     vImage_Buffer src = {0}, tmp = {0}, dest = {0};
-    if(!YYCGImageDecodeToBitmapBufferWith32BitFormat(imageRef, &src, kCGImageAlphaFirst | kCGBitmapByteOrderDefault)) return NULL;
+    if(!YYCGImageDecodeToBitmapBufferWith32BitFormat(imageRef, &src, (CGBitmapInfo)kCGImageAlphaFirst | kCGBitmapByteOrderDefault)) return NULL;
     
     size_t destBytesPerRow = YYImageByteAlign(destWidth * 4, 32);
     tmp.data = malloc(destHeight * destBytesPerRow);
@@ -944,7 +945,7 @@ CGImageRef YYCGImageCreateAffineTransformCopy(CGImageRef imageRef, CGAffineTrans
     tmpProvider = CGDataProviderCreateWithData(tmp.data, tmp.data, destHeight * destBytesPerRow, YYCGDataProviderReleaseDataCallback);
     if (!tmpProvider) goto fail;
     tmp.data = NULL; // hold by provider
-    tmpImage = CGImageCreate(destWidth, destHeight, 8, 32, destBytesPerRow, YYCGColorSpaceGetDeviceRGB(), kCGImageAlphaFirst | kCGBitmapByteOrderDefault, tmpProvider, NULL, false, kCGRenderingIntentDefault);
+    tmpImage = CGImageCreate(destWidth, destHeight, 8, 32, destBytesPerRow, YYCGColorSpaceGetDeviceRGB(), (CGBitmapInfo)kCGImageAlphaFirst | kCGBitmapByteOrderDefault, tmpProvider, NULL, false, kCGRenderingIntentDefault);
     if (!tmpImage) goto fail;
     CFRelease(tmpProvider);
     tmpProvider = NULL;
@@ -1141,14 +1142,14 @@ YYImageType YYImageDetectType(CFDataRef data) {
 
 CFStringRef YYImageTypeToUTType(YYImageType type) {
     switch (type) {
-        case YYImageTypeJPEG: return kUTTypeJPEG;
-        case YYImageTypeJPEG2000: return kUTTypeJPEG2000;
-        case YYImageTypeTIFF: return kUTTypeTIFF;
-        case YYImageTypeBMP: return kUTTypeBMP;
-        case YYImageTypeICO: return kUTTypeICO;
-        case YYImageTypeICNS: return kUTTypeAppleICNS;
-        case YYImageTypeGIF: return kUTTypeGIF;
-        case YYImageTypePNG: return kUTTypePNG;
+        case YYImageTypeJPEG: return (__bridge CFStringRef)UTTypeJPEG.identifier;
+        case YYImageTypeJPEG2000: return CFSTR("public.jpeg-2000");
+        case YYImageTypeTIFF: return (__bridge CFStringRef)UTTypeTIFF.identifier;
+        case YYImageTypeBMP: return (__bridge CFStringRef)UTTypeBMP.identifier;
+        case YYImageTypeICO: return (__bridge CFStringRef)UTTypeICO.identifier;
+        case YYImageTypeICNS: return (__bridge CFStringRef)UTTypeICNS.identifier;
+        case YYImageTypeGIF: return (__bridge CFStringRef)UTTypeGIF.identifier;
+        case YYImageTypePNG: return (__bridge CFStringRef)UTTypePNG.identifier;
         default: return NULL;
     }
 }
@@ -1157,14 +1158,14 @@ YYImageType YYImageTypeFromUTType(CFStringRef uti) {
     static NSDictionary *dic;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
-        dic = @{(id)kUTTypeJPEG : @(YYImageTypeJPEG),
-                (id)kUTTypeJPEG2000 : @(YYImageTypeJPEG2000),
-                (id)kUTTypeTIFF : @(YYImageTypeTIFF),
-                (id)kUTTypeBMP : @(YYImageTypeBMP),
-                (id)kUTTypeICO : @(YYImageTypeICO),
-                (id)kUTTypeAppleICNS : @(YYImageTypeICNS),
-                (id)kUTTypeGIF : @(YYImageTypeGIF),
-                (id)kUTTypePNG : @(YYImageTypePNG)};
+        dic = @{UTTypeJPEG.identifier : @(YYImageTypeJPEG),
+                @"public.jpeg-2000" : @(YYImageTypeJPEG2000),
+                UTTypeTIFF.identifier : @(YYImageTypeTIFF),
+                UTTypeBMP.identifier : @(YYImageTypeBMP),
+                UTTypeICO.identifier : @(YYImageTypeICO),
+                UTTypeICNS.identifier : @(YYImageTypeICNS),
+                UTTypeGIF.identifier : @(YYImageTypeGIF),
+                UTTypePNG.identifier : @(YYImageTypePNG)};
     });
     if (!uti) return YYImageTypeUnknown;
     NSNumber *num = dic[(__bridge __strong id)(uti)];
@@ -1230,7 +1231,7 @@ CFDataRef YYCGImageCreateEncodedData(CGImageRef imageRef, YYImageType type, CGFl
 
 #if YYIMAGE_WEBP_ENABLED
 
-BOOL YYImageWebPAvailable() {
+BOOL YYImageWebPAvailable(void) {
     return YES;
 }
 
@@ -1242,7 +1243,7 @@ CFDataRef YYCGImageCreateEncodedWebPData(CGImageRef imageRef, BOOL lossless, CGF
     if (height == 0 || height > WEBP_MAX_DIMENSION) return nil;
     
     vImage_Buffer buffer = {0};
-    if(!YYCGImageDecodeToBitmapBufferWith32BitFormat(imageRef, &buffer, kCGImageAlphaLast | kCGBitmapByteOrderDefault)) return nil;
+    if(!YYCGImageDecodeToBitmapBufferWith32BitFormat(imageRef, &buffer, (CGBitmapInfo)kCGImageAlphaLast | kCGBitmapByteOrderDefault)) return nil;
     
     WebPConfig config = {0};
     WebPPicture picture = {0};
@@ -1437,7 +1438,7 @@ fail:
 
 #else
 
-BOOL YYImageWebPAvailable() {
+BOOL YYImageWebPAvailable(void) {
     return NO;
 }
 
@@ -1752,8 +1753,8 @@ CGImageRef YYCGImageCreateWithWebPData(CFDataRef webpData,
     dispatch_semaphore_signal(_framesLock);
     
     /*
-     https://developers.google.com/speed/webp/docs/api
-     The documentation said we can use WebPIDecoder to decode webp progressively, 
+     https://developers.google.com/speed/WebP/docs/api
+     The documentation said we can use WebPIDecoder to decode webp progressively,
      but currently it can only returns an empty image (not same as progressive jpegs),
      so we don't use progressive decoding.
      
@@ -2063,7 +2064,7 @@ CGImageRef YYCGImageCreateWithWebPData(CFDataRef webpData,
                     if (decoded) *decoded = YES;
                 }
             } else {
-                CGContextRef context = CGBitmapContextCreate(NULL, _width, _height, 8, 0, YYCGColorSpaceGetDeviceRGB(), kCGBitmapByteOrder32Host | kCGImageAlphaPremultipliedFirst);
+                CGContextRef context = CGBitmapContextCreate(NULL, _width, _height, 8, 0, YYCGColorSpaceGetDeviceRGB(), kCGBitmapByteOrder32Host | (CGBitmapInfo)kCGImageAlphaPremultipliedFirst);
                 if (context) {
                     CGContextDrawImage(context, CGRectMake(0, _height - height, width, height), imageRef);
                     CGImageRef imageRefExtended = CGBitmapContextCreateImage(context);
@@ -2106,7 +2107,7 @@ CGImageRef YYCGImageCreateWithWebPData(CFDataRef webpData,
         CFRelease(source);
         if (!imageRef) return NULL;
         if (extendToCanvas) {
-            CGContextRef context = CGBitmapContextCreate(NULL, _width, _height, 8, 0, YYCGColorSpaceGetDeviceRGB(), kCGBitmapByteOrder32Host | kCGImageAlphaPremultipliedFirst); //bgrA
+            CGContextRef context = CGBitmapContextCreate(NULL, _width, _height, 8, 0, YYCGColorSpaceGetDeviceRGB(), kCGBitmapByteOrder32Host | (CGBitmapInfo)kCGImageAlphaPremultipliedFirst); //bgrA
             if (context) {
                 CGContextDrawImage(context, CGRectMake(frame.offsetX, frame.offsetY, frame.width, frame.height), imageRef);
                 CFRelease(imageRef);
@@ -2149,7 +2150,7 @@ CGImageRef YYCGImageCreateWithWebPData(CFDataRef webpData,
         size_t bitsPerPixel = 32;
         size_t bytesPerRow = YYImageByteAlign(bitsPerPixel / 8 * width, 32);
         size_t length = bytesPerRow * height;
-        CGBitmapInfo bitmapInfo = kCGBitmapByteOrder32Host | kCGImageAlphaPremultipliedFirst; //bgrA
+        CGBitmapInfo bitmapInfo = kCGBitmapByteOrder32Host | (CGBitmapInfo)kCGImageAlphaPremultipliedFirst; //bgrA
         
         void *pixels = calloc(1, length);
         if (!pixels) {
@@ -2205,7 +2206,7 @@ CGImageRef YYCGImageCreateWithWebPData(CFDataRef webpData,
 - (BOOL)_createBlendContextIfNeeded {
     if (!_blendCanvas) {
         _blendFrameIndex = NSNotFound;
-        _blendCanvas = CGBitmapContextCreate(NULL, _width, _height, 8, 0, YYCGColorSpaceGetDeviceRGB(), kCGBitmapByteOrder32Host | kCGImageAlphaPremultipliedFirst);
+        _blendCanvas = CGBitmapContextCreate(NULL, _width, _height, 8, 0, YYCGColorSpaceGetDeviceRGB(), kCGBitmapByteOrder32Host | (CGBitmapInfo)kCGImageAlphaPremultipliedFirst);
     }
     BOOL suc = _blendCanvas != NULL;
     return suc;
@@ -2446,7 +2447,7 @@ CGImageRef YYCGImageCreateWithWebPData(CFDataRef webpData,
             if ([imageSrc isKindOfClass:[UIImage class]]) {
                 UIImage *image = imageSrc;
                 if (image.imageOrientation != UIImageOrientationUp && image.CGImage) {
-                    CGBitmapInfo info = CGImageGetBitmapInfo(image.CGImage) | CGImageGetAlphaInfo(image.CGImage);
+                    CGBitmapInfo info = CGImageGetBitmapInfo(image.CGImage) | (CGBitmapInfo)CGImageGetAlphaInfo(image.CGImage);
                     CGImageRef rotated = YYCGImageCreateCopyWithOrientation(image.CGImage, image.imageOrientation, info);
                     if (rotated) {
                         image = [UIImage imageWithCGImage:rotated];
@@ -2485,7 +2486,7 @@ CGImageRef YYCGImageCreateWithWebPData(CFDataRef webpData,
     CGImageRef imageRef = image.CGImage;
     if (!imageRef) return NULL;
     if (image.imageOrientation != UIImageOrientationUp) {
-        return YYCGImageCreateCopyWithOrientation(imageRef, image.imageOrientation, kCGBitmapByteOrder32Host | kCGImageAlphaPremultipliedFirst);
+        return YYCGImageCreateCopyWithOrientation(imageRef, image.imageOrientation, kCGBitmapByteOrder32Host | (CGBitmapInfo)kCGImageAlphaPremultipliedFirst);
     }
     if (decoded) {
         return YYCGImageCreateDecodedCopy(imageRef, YES);
@@ -2546,7 +2547,7 @@ CGImageRef YYCGImageCreateWithWebPData(CFDataRef webpData,
         CGImageRef decoded = [self _newCGImageFromIndex:0 decoded:YES];
         if (!decoded) return nil;
         CGContextRef context = CGBitmapContextCreate(NULL, canvasWidth, canvasHeight, 8,
-                                                     0, YYCGColorSpaceGetDeviceRGB(), kCGBitmapByteOrder32Host | kCGImageAlphaPremultipliedFirst);
+                                                     0, YYCGColorSpaceGetDeviceRGB(), kCGBitmapByteOrder32Host | (CGBitmapInfo)kCGImageAlphaPremultipliedFirst);
         if (!context) {
             CFRelease(decoded);
             return nil;
@@ -2833,7 +2834,7 @@ CGImageRef YYCGImageCreateWithWebPData(CFDataRef webpData,
         CGImageRef imageRef = self.CGImage ? (CGImageRef)CFRetain(self.CGImage) : nil;
         if (imageRef) {
             CGBitmapInfo bitmapInfo = CGImageGetBitmapInfo(imageRef);
-            CGImageAlphaInfo alphaInfo = CGImageGetAlphaInfo(imageRef) & kCGBitmapAlphaInfoMask;
+            CGImageAlphaInfo alphaInfo = (CGImageAlphaInfo)((CGBitmapInfo)CGImageGetAlphaInfo(imageRef) & kCGBitmapAlphaInfoMask);
             BOOL hasAlpha = NO;
             if (alphaInfo == kCGImageAlphaPremultipliedLast ||
                 alphaInfo == kCGImageAlphaPremultipliedFirst ||
@@ -2842,7 +2843,7 @@ CGImageRef YYCGImageCreateWithWebPData(CFDataRef webpData,
                 hasAlpha = YES;
             }
             if (self.imageOrientation != UIImageOrientationUp) {
-                CGImageRef rotated = YYCGImageCreateCopyWithOrientation(imageRef, self.imageOrientation, bitmapInfo | alphaInfo);
+                CGImageRef rotated = YYCGImageCreateCopyWithOrientation(imageRef, self.imageOrientation, bitmapInfo | (CGBitmapInfo)alphaInfo);
                 if (rotated) {
                     CFRelease(imageRef);
                     imageRef = rotated;

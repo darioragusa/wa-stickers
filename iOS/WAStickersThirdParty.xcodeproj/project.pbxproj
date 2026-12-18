@@ -3,33 +3,12 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 48;
+	objectVersion = 54;
 	objects = {
 
 /* Begin PBXBuildFile section */
-		055CF8F725C117C90071BA8D /* 02_WellDoThisTogether.webp in Resources */ = {isa = PBXBuildFile; fileRef = 055CF8E125C117C80071BA8D /* 02_WellDoThisTogether.webp */; };
-		055CF8F825C117C90071BA8D /* 17_WashingHands.webp in Resources */ = {isa = PBXBuildFile; fileRef = 055CF8E225C117C80071BA8D /* 17_WashingHands.webp */; };
-		055CF8F925C117C90071BA8D /* 10_WorkingFromBed.webp in Resources */ = {isa = PBXBuildFile; fileRef = 055CF8E325C117C80071BA8D /* 10_WorkingFromBed.webp */; };
-		055CF8FA25C117C90071BA8D /* 19_SocialDistancing.webp in Resources */ = {isa = PBXBuildFile; fileRef = 055CF8E425C117C80071BA8D /* 19_SocialDistancing.webp */; };
-		055CF8FB25C117C90071BA8D /* 11_StayCalm.webp in Resources */ = {isa = PBXBuildFile; fileRef = 055CF8E525C117C80071BA8D /* 11_StayCalm.webp */; };
-		055CF8FC25C117C90071BA8D /* 06_StayConnected.webp in Resources */ = {isa = PBXBuildFile; fileRef = 055CF8E625C117C80071BA8D /* 06_StayConnected.webp */; };
-		055CF8FD25C117C90071BA8D /* 14_CatOnTheLaptop.webp in Resources */ = {isa = PBXBuildFile; fileRef = 055CF8E725C117C80071BA8D /* 14_CatOnTheLaptop.webp */; };
-		055CF8FE25C117C90071BA8D /* 15_WorkingFromHomeF.webp in Resources */ = {isa = PBXBuildFile; fileRef = 055CF8E825C117C80071BA8D /* 15_WorkingFromHomeF.webp */; };
-		055CF8FF25C117C90071BA8D /* 18_DontTouchYourFace.webp in Resources */ = {isa = PBXBuildFile; fileRef = 055CF8E925C117C80071BA8D /* 18_DontTouchYourFace.webp */; };
-		055CF90025C117C90071BA8D /* 05_GroupVideoCalling.webp in Resources */ = {isa = PBXBuildFile; fileRef = 055CF8EA25C117C80071BA8D /* 05_GroupVideoCalling.webp */; };
-		055CF90125C117C90071BA8D /* 20_SuperheroNurse.webp in Resources */ = {isa = PBXBuildFile; fileRef = 055CF8EB25C117C80071BA8D /* 20_SuperheroNurse.webp */; };
-		055CF90225C117C90071BA8D /* 04_AirHighFive.webp in Resources */ = {isa = PBXBuildFile; fileRef = 055CF8EC25C117C90071BA8D /* 04_AirHighFive.webp */; };
-		055CF90325C117C90071BA8D /* 12_Gymnastics.webp in Resources */ = {isa = PBXBuildFile; fileRef = 055CF8ED25C117C90071BA8D /* 12_Gymnastics.webp */; };
-		055CF90425C117C90071BA8D /* 13_DoubleChecking.webp in Resources */ = {isa = PBXBuildFile; fileRef = 055CF8EE25C117C90071BA8D /* 13_DoubleChecking.webp */; };
-		055CF90525C117C90071BA8D /* 01_SendingLove.webp in Resources */ = {isa = PBXBuildFile; fileRef = 055CF8EF25C117C90071BA8D /* 01_SendingLove.webp */; };
-		055CF90625C117C90071BA8D /* 08_AreYouOK.webp in Resources */ = {isa = PBXBuildFile; fileRef = 055CF8F025C117C90071BA8D /* 08_AreYouOK.webp */; };
-		055CF90725C117C90071BA8D /* 16_WorkingFromHomeM.webp in Resources */ = {isa = PBXBuildFile; fileRef = 055CF8F125C117C90071BA8D /* 16_WorkingFromHomeM.webp */; };
-		055CF90825C117C90071BA8D /* 21_YouAreMyHero.webp in Resources */ = {isa = PBXBuildFile; fileRef = 055CF8F225C117C90071BA8D /* 21_YouAreMyHero.webp */; };
-		055CF90925C117C90071BA8D /* 03_Heart.webp in Resources */ = {isa = PBXBuildFile; fileRef = 055CF8F325C117C90071BA8D /* 03_Heart.webp */; };
-		055CF90A25C117C90071BA8D /* 09_StayingHomeMug.webp in Resources */ = {isa = PBXBuildFile; fileRef = 055CF8F425C117C90071BA8D /* 09_StayingHomeMug.webp */; };
-		055CF90B25C117C90071BA8D /* tray_TogetherAtHome.png in Resources */ = {isa = PBXBuildFile; fileRef = 055CF8F525C117C90071BA8D /* tray_TogetherAtHome.png */; };
-		055CF90C25C117C90071BA8D /* 07_OK.webp in Resources */ = {isa = PBXBuildFile; fileRef = 055CF8F625C117C90071BA8D /* 07_OK.webp */; };
 		0E6359A4203E148200805DEB /* StickerCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E6359A3203E148200805DEB /* StickerCell.swift */; };
+		7DC65736BB7BAE0038C33516 /* SoundData.swift in Sources */ = {isa = PBXBuildFile; fileRef = B74A45AF97FBA3E3D644295D /* SoundData.swift */; };
 		8A0A6DCD1FE9F1CE00110AF2 /* UIAlertController+Additions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A0A6DCC1FE9F1CE00110AF2 /* UIAlertController+Additions.swift */; };
 		8A18E2EE1FB3B47D0082201D /* YYImage.m in Sources */ = {isa = PBXBuildFile; fileRef = 8A18E2E51FB3B47B0082201D /* YYImage.m */; };
 		8A18E2EF1FB3B47D0082201D /* YYAnimatedImageView.m in Sources */ = {isa = PBXBuildFile; fileRef = 8A18E2E81FB3B47C0082201D /* YYAnimatedImageView.m */; };
@@ -37,7 +16,6 @@
 		8A18E2F11FB3B47D0082201D /* YYSpriteSheetImage.m in Sources */ = {isa = PBXBuildFile; fileRef = 8A18E2EC1FB3B47C0082201D /* YYSpriteSheetImage.m */; };
 		8A18E2F21FB3B47D0082201D /* YYImageCoder.m in Sources */ = {isa = PBXBuildFile; fileRef = 8A18E2ED1FB3B47C0082201D /* YYImageCoder.m */; };
 		8A18E3351FBA5CA90082201D /* StickerPackManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A18E3341FBA5CA90082201D /* StickerPackManager.swift */; };
-		8A18E33D1FBA793F0082201D /* sticker_packs.wasticker in Resources */ = {isa = PBXBuildFile; fileRef = 8A18E33C1FBA793F0082201D /* sticker_packs.wasticker */; };
 		8A18E33F1FBA7DC50082201D /* WebPManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A18E33E1FBA7DC50082201D /* WebPManager.swift */; };
 		8A22EE041F9A9F40003A7F21 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A22EE031F9A9F40003A7F21 /* AppDelegate.swift */; };
 		8A22EE091F9A9F40003A7F21 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8A22EE071F9A9F40003A7F21 /* Main.storyboard */; };
@@ -57,38 +35,17 @@
 		8A8D4A7A1FB291290078C4AF /* Interoperability.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A8D4A791FB291290078C4AF /* Interoperability.swift */; };
 		8AB5951920C1FC130076625E /* Sticker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AB5951820C1FC130076625E /* Sticker.swift */; };
 		8AB5951B20C1FC440076625E /* ImageData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AB5951A20C1FC440076625E /* ImageData.swift */; };
-		8ABEBD8421029767005F348C /* WebP.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8ABEBD8321029766005F348C /* WebP.framework */; };
-		8AC234892146F63D00E3667B /* tray_Cuppy.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AC234882146F63D00E3667B /* tray_Cuppy.png */; };
-		8AC234A42146F65500E3667B /* 06_Cuppy_love.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AC2348B2146F65000E3667B /* 06_Cuppy_love.png */; };
-		8AC234A52146F65500E3667B /* 09_Cuppy_lovewithcookie.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AC2348C2146F65000E3667B /* 09_Cuppy_lovewithcookie.png */; };
-		8AC234A62146F65500E3667B /* 15_Cuppy_bluescreen.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AC2348D2146F65100E3667B /* 15_Cuppy_bluescreen.png */; };
-		8AC234A72146F65500E3667B /* 10_Cuppy_hmm.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AC2348E2146F65100E3667B /* 10_Cuppy_hmm.png */; };
-		8AC234A82146F65500E3667B /* 07_Cuppy_hate.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AC2348F2146F65100E3667B /* 07_Cuppy_hate.png */; };
-		8AC234A92146F65500E3667B /* 14_Cuppy_weird.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AC234902146F65100E3667B /* 14_Cuppy_weird.png */; };
-		8AC234AA2146F65500E3667B /* 22_Cuppy_bye.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AC234912146F65100E3667B /* 22_Cuppy_bye.png */; };
-		8AC234AB2146F65500E3667B /* 12_Cuppy_angry.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AC234922146F65100E3667B /* 12_Cuppy_angry.png */; };
-		8AC234AC2146F65500E3667B /* 23_Cuppy_greentea.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AC234932146F65100E3667B /* 23_Cuppy_greentea.png */; };
-		8AC234AD2146F65500E3667B /* 01_Cuppy_smile.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AC234942146F65100E3667B /* 01_Cuppy_smile.png */; };
-		8AC234AE2146F65500E3667B /* 21_Cuppy_hi.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AC234952146F65200E3667B /* 21_Cuppy_hi.png */; };
-		8AC234AF2146F65500E3667B /* 02_Cuppy_lol.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AC234962146F65200E3667B /* 02_Cuppy_lol.png */; };
-		8AC234B02146F65500E3667B /* 03_Cuppy_rofl.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AC234972146F65200E3667B /* 03_Cuppy_rofl.png */; };
-		8AC234B12146F65500E3667B /* 08_Cuppy_lovewithmug.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AC234982146F65200E3667B /* 08_Cuppy_lovewithmug.png */; };
-		8AC234B22146F65500E3667B /* 24_Cuppy_phone.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AC234992146F65200E3667B /* 24_Cuppy_phone.png */; };
-		8AC234B32146F65500E3667B /* 13_Cuppy_curious.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AC2349A2146F65200E3667B /* 13_Cuppy_curious.png */; };
-		8AC234B42146F65500E3667B /* 04_Cuppy_sad.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AC2349B2146F65300E3667B /* 04_Cuppy_sad.png */; };
-		8AC234B52146F65500E3667B /* 16_Cuppy_angry.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AC2349C2146F65300E3667B /* 16_Cuppy_angry.png */; };
-		8AC234B62146F65500E3667B /* 25_Cuppy_battery.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AC2349D2146F65300E3667B /* 25_Cuppy_battery.png */; };
-		8AC234B72146F65500E3667B /* 18_Cuppy_workhard.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AC2349E2146F65400E3667B /* 18_Cuppy_workhard.png */; };
-		8AC234B82146F65500E3667B /* 05_Cuppy_cry.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AC2349F2146F65400E3667B /* 05_Cuppy_cry.png */; };
-		8AC234B92146F65500E3667B /* 19_Cuppy_shine.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AC234A02146F65400E3667B /* 19_Cuppy_shine.png */; };
-		8AC234BA2146F65500E3667B /* 20_Cuppy_disgusting.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AC234A12146F65400E3667B /* 20_Cuppy_disgusting.png */; };
-		8AC234BB2146F65500E3667B /* 17_Cuppy_tired.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AC234A22146F65400E3667B /* 17_Cuppy_tired.png */; };
-		8AC235042149FA3000E3667B /* 11_Cuppy_upset.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AC235032149FA2F00E3667B /* 11_Cuppy_upset.png */; };
 		8ACB6A981FE9CB7700A564BB /* Limits.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ACB6A971FE9CB7700A564BB /* Limits.swift */; };
-		7DC65736BB7BAE0038C33516 /* SoundData.swift in Sources */ = {isa = PBXBuildFile; fileRef = B74A45AF97FBA3E3D644295D /* SoundData.swift */; };
-		60AE1742EC8A0062E5EC0287 /* cuppy_chime.opus in Resources */ = {isa = PBXBuildFile; fileRef = 506E9DB45113A7AFD138C20C /* cuppy_chime.opus */; };
-		C5D6F6776DF85A66F668D229 /* cuppy_giggle.m4a in Resources */ = {isa = PBXBuildFile; fileRef = AAE8B7CFAA3EB29EF93D8DA8 /* cuppy_giggle.m4a */; };
 		8ADA60761FD71F69006C9BBA /* AllStickerPacksViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ADA60751FD71F69006C9BBA /* AllStickerPacksViewController.swift */; };
+		A1B2C3D40000000000000001 /* StickerLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000002 /* StickerLibrary.swift */; };
+		A1B2C3D40000000000000003 /* AnimatedStickerImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000004 /* AnimatedStickerImporter.swift */; };
+		A1B2C3D40000000000000008 /* StickerAudioConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000009 /* StickerAudioConverter.swift */; };
+		A1B2C3D40000000000000013 /* StickerOpusEncoder.m in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000014 /* StickerOpusEncoder.m */; };
+		A1B2C3D40000000000000018 /* Frameworks/WebP.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000019 /* Frameworks/WebP.xcframework */; };
+		A1B2C3D4000000000000001A /* Frameworks/SharpYuv.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1B2C3D4000000000000001B /* Frameworks/SharpYuv.xcframework */; };
+		A1B2C3D4000000000000001C /* Frameworks/WebPMux.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1B2C3D4000000000000001D /* Frameworks/WebPMux.xcframework */; };
+		A1B2C3D4000000000000001E /* Frameworks/WebPDemux.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1B2C3D4000000000000001F /* Frameworks/WebPDemux.xcframework */; };
+		A1B2C3D40000000000000020 /* Frameworks/libopus.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000021 /* Frameworks/libopus.xcframework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -105,28 +62,6 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		055CF8E125C117C80071BA8D /* 02_WellDoThisTogether.webp */ = {isa = PBXFileReference; lastKnownFileType = file; path = 02_WellDoThisTogether.webp; sourceTree = "<group>"; };
-		055CF8E225C117C80071BA8D /* 17_WashingHands.webp */ = {isa = PBXFileReference; lastKnownFileType = file; path = 17_WashingHands.webp; sourceTree = "<group>"; };
-		055CF8E325C117C80071BA8D /* 10_WorkingFromBed.webp */ = {isa = PBXFileReference; lastKnownFileType = file; path = 10_WorkingFromBed.webp; sourceTree = "<group>"; };
-		055CF8E425C117C80071BA8D /* 19_SocialDistancing.webp */ = {isa = PBXFileReference; lastKnownFileType = file; path = 19_SocialDistancing.webp; sourceTree = "<group>"; };
-		055CF8E525C117C80071BA8D /* 11_StayCalm.webp */ = {isa = PBXFileReference; lastKnownFileType = file; path = 11_StayCalm.webp; sourceTree = "<group>"; };
-		055CF8E625C117C80071BA8D /* 06_StayConnected.webp */ = {isa = PBXFileReference; lastKnownFileType = file; path = 06_StayConnected.webp; sourceTree = "<group>"; };
-		055CF8E725C117C80071BA8D /* 14_CatOnTheLaptop.webp */ = {isa = PBXFileReference; lastKnownFileType = file; path = 14_CatOnTheLaptop.webp; sourceTree = "<group>"; };
-		055CF8E825C117C80071BA8D /* 15_WorkingFromHomeF.webp */ = {isa = PBXFileReference; lastKnownFileType = file; path = 15_WorkingFromHomeF.webp; sourceTree = "<group>"; };
-		055CF8E925C117C80071BA8D /* 18_DontTouchYourFace.webp */ = {isa = PBXFileReference; lastKnownFileType = file; path = 18_DontTouchYourFace.webp; sourceTree = "<group>"; };
-		055CF8EA25C117C80071BA8D /* 05_GroupVideoCalling.webp */ = {isa = PBXFileReference; lastKnownFileType = file; path = 05_GroupVideoCalling.webp; sourceTree = "<group>"; };
-		055CF8EB25C117C80071BA8D /* 20_SuperheroNurse.webp */ = {isa = PBXFileReference; lastKnownFileType = file; path = 20_SuperheroNurse.webp; sourceTree = "<group>"; };
-		055CF8EC25C117C90071BA8D /* 04_AirHighFive.webp */ = {isa = PBXFileReference; lastKnownFileType = file; path = 04_AirHighFive.webp; sourceTree = "<group>"; };
-		055CF8ED25C117C90071BA8D /* 12_Gymnastics.webp */ = {isa = PBXFileReference; lastKnownFileType = file; path = 12_Gymnastics.webp; sourceTree = "<group>"; };
-		055CF8EE25C117C90071BA8D /* 13_DoubleChecking.webp */ = {isa = PBXFileReference; lastKnownFileType = file; path = 13_DoubleChecking.webp; sourceTree = "<group>"; };
-		055CF8EF25C117C90071BA8D /* 01_SendingLove.webp */ = {isa = PBXFileReference; lastKnownFileType = file; path = 01_SendingLove.webp; sourceTree = "<group>"; };
-		055CF8F025C117C90071BA8D /* 08_AreYouOK.webp */ = {isa = PBXFileReference; lastKnownFileType = file; path = 08_AreYouOK.webp; sourceTree = "<group>"; };
-		055CF8F125C117C90071BA8D /* 16_WorkingFromHomeM.webp */ = {isa = PBXFileReference; lastKnownFileType = file; path = 16_WorkingFromHomeM.webp; sourceTree = "<group>"; };
-		055CF8F225C117C90071BA8D /* 21_YouAreMyHero.webp */ = {isa = PBXFileReference; lastKnownFileType = file; path = 21_YouAreMyHero.webp; sourceTree = "<group>"; };
-		055CF8F325C117C90071BA8D /* 03_Heart.webp */ = {isa = PBXFileReference; lastKnownFileType = file; path = 03_Heart.webp; sourceTree = "<group>"; };
-		055CF8F425C117C90071BA8D /* 09_StayingHomeMug.webp */ = {isa = PBXFileReference; lastKnownFileType = file; path = 09_StayingHomeMug.webp; sourceTree = "<group>"; };
-		055CF8F525C117C90071BA8D /* tray_TogetherAtHome.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = tray_TogetherAtHome.png; sourceTree = "<group>"; };
-		055CF8F625C117C90071BA8D /* 07_OK.webp */ = {isa = PBXFileReference; lastKnownFileType = file; path = 07_OK.webp; sourceTree = "<group>"; };
 		0E6359A3203E148200805DEB /* StickerCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StickerCell.swift; sourceTree = "<group>"; };
 		8A0A6DCC1FE9F1CE00110AF2 /* UIAlertController+Additions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIAlertController+Additions.swift"; sourceTree = "<group>"; };
 		8A18E2E31FB3B47A0082201D /* WAStickersThirdParty-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "WAStickersThirdParty-Bridging-Header.h"; sourceTree = "<group>"; };
@@ -171,38 +106,19 @@
 		8A8D4A791FB291290078C4AF /* Interoperability.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Interoperability.swift; sourceTree = "<group>"; };
 		8AB5951820C1FC130076625E /* Sticker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sticker.swift; sourceTree = "<group>"; };
 		8AB5951A20C1FC440076625E /* ImageData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageData.swift; sourceTree = "<group>"; };
-		8ABEBD8321029766005F348C /* WebP.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = WebP.framework; sourceTree = "<group>"; };
-		8AC234882146F63D00E3667B /* tray_Cuppy.png */ = {isa = PBXFileReference; explicitFileType = compiled; path = tray_Cuppy.png; sourceTree = "<group>"; };
-		8AC2348B2146F65000E3667B /* 06_Cuppy_love.png */ = {isa = PBXFileReference; explicitFileType = compiled; path = 06_Cuppy_love.png; sourceTree = "<group>"; };
-		8AC2348C2146F65000E3667B /* 09_Cuppy_lovewithcookie.png */ = {isa = PBXFileReference; explicitFileType = compiled; path = 09_Cuppy_lovewithcookie.png; sourceTree = "<group>"; };
-		8AC2348D2146F65100E3667B /* 15_Cuppy_bluescreen.png */ = {isa = PBXFileReference; explicitFileType = compiled; path = 15_Cuppy_bluescreen.png; sourceTree = "<group>"; };
-		8AC2348E2146F65100E3667B /* 10_Cuppy_hmm.png */ = {isa = PBXFileReference; explicitFileType = compiled; path = 10_Cuppy_hmm.png; sourceTree = "<group>"; };
-		8AC2348F2146F65100E3667B /* 07_Cuppy_hate.png */ = {isa = PBXFileReference; explicitFileType = compiled; path = 07_Cuppy_hate.png; sourceTree = "<group>"; };
-		8AC234902146F65100E3667B /* 14_Cuppy_weird.png */ = {isa = PBXFileReference; explicitFileType = compiled; path = 14_Cuppy_weird.png; sourceTree = "<group>"; };
-		8AC234912146F65100E3667B /* 22_Cuppy_bye.png */ = {isa = PBXFileReference; explicitFileType = compiled; path = 22_Cuppy_bye.png; sourceTree = "<group>"; };
-		8AC234922146F65100E3667B /* 12_Cuppy_angry.png */ = {isa = PBXFileReference; explicitFileType = compiled; path = 12_Cuppy_angry.png; sourceTree = "<group>"; };
-		8AC234932146F65100E3667B /* 23_Cuppy_greentea.png */ = {isa = PBXFileReference; explicitFileType = compiled; path = 23_Cuppy_greentea.png; sourceTree = "<group>"; };
-		8AC234942146F65100E3667B /* 01_Cuppy_smile.png */ = {isa = PBXFileReference; explicitFileType = compiled; path = 01_Cuppy_smile.png; sourceTree = "<group>"; };
-		8AC234952146F65200E3667B /* 21_Cuppy_hi.png */ = {isa = PBXFileReference; explicitFileType = compiled; path = 21_Cuppy_hi.png; sourceTree = "<group>"; };
-		8AC234962146F65200E3667B /* 02_Cuppy_lol.png */ = {isa = PBXFileReference; explicitFileType = compiled; path = 02_Cuppy_lol.png; sourceTree = "<group>"; };
-		8AC234972146F65200E3667B /* 03_Cuppy_rofl.png */ = {isa = PBXFileReference; explicitFileType = compiled; path = 03_Cuppy_rofl.png; sourceTree = "<group>"; };
-		8AC234982146F65200E3667B /* 08_Cuppy_lovewithmug.png */ = {isa = PBXFileReference; explicitFileType = compiled; path = 08_Cuppy_lovewithmug.png; sourceTree = "<group>"; };
-		8AC234992146F65200E3667B /* 24_Cuppy_phone.png */ = {isa = PBXFileReference; explicitFileType = compiled; path = 24_Cuppy_phone.png; sourceTree = "<group>"; };
-		8AC2349A2146F65200E3667B /* 13_Cuppy_curious.png */ = {isa = PBXFileReference; explicitFileType = compiled; path = 13_Cuppy_curious.png; sourceTree = "<group>"; };
-		8AC2349B2146F65300E3667B /* 04_Cuppy_sad.png */ = {isa = PBXFileReference; explicitFileType = compiled; path = 04_Cuppy_sad.png; sourceTree = "<group>"; };
-		8AC2349C2146F65300E3667B /* 16_Cuppy_angry.png */ = {isa = PBXFileReference; explicitFileType = compiled; path = 16_Cuppy_angry.png; sourceTree = "<group>"; };
-		8AC2349D2146F65300E3667B /* 25_Cuppy_battery.png */ = {isa = PBXFileReference; explicitFileType = compiled; path = 25_Cuppy_battery.png; sourceTree = "<group>"; };
-		8AC2349E2146F65400E3667B /* 18_Cuppy_workhard.png */ = {isa = PBXFileReference; explicitFileType = compiled; path = 18_Cuppy_workhard.png; sourceTree = "<group>"; };
-		8AC2349F2146F65400E3667B /* 05_Cuppy_cry.png */ = {isa = PBXFileReference; explicitFileType = compiled; path = 05_Cuppy_cry.png; sourceTree = "<group>"; };
-		8AC234A02146F65400E3667B /* 19_Cuppy_shine.png */ = {isa = PBXFileReference; explicitFileType = compiled; path = 19_Cuppy_shine.png; sourceTree = "<group>"; };
-		8AC234A12146F65400E3667B /* 20_Cuppy_disgusting.png */ = {isa = PBXFileReference; explicitFileType = compiled; path = 20_Cuppy_disgusting.png; sourceTree = "<group>"; };
-		8AC234A22146F65400E3667B /* 17_Cuppy_tired.png */ = {isa = PBXFileReference; explicitFileType = compiled; path = 17_Cuppy_tired.png; sourceTree = "<group>"; };
-		8AC235032149FA2F00E3667B /* 11_Cuppy_upset.png */ = {isa = PBXFileReference; explicitFileType = compiled; path = 11_Cuppy_upset.png; sourceTree = "<group>"; };
 		8ACB6A971FE9CB7700A564BB /* Limits.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Limits.swift; sourceTree = "<group>"; };
-		B74A45AF97FBA3E3D644295D /* SoundData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundData.swift; sourceTree = "<group>"; };
-		506E9DB45113A7AFD138C20C /* cuppy_chime.opus */ = {isa = PBXFileReference; lastKnownFileType = file; path = cuppy_chime.opus; sourceTree = "<group>"; };
-		AAE8B7CFAA3EB29EF93D8DA8 /* cuppy_giggle.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = cuppy_giggle.m4a; sourceTree = "<group>"; };
 		8ADA60751FD71F69006C9BBA /* AllStickerPacksViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AllStickerPacksViewController.swift; sourceTree = "<group>"; };
+		A1B2C3D40000000000000002 /* StickerLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StickerLibrary.swift; sourceTree = "<group>"; };
+		A1B2C3D40000000000000004 /* AnimatedStickerImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedStickerImporter.swift; sourceTree = "<group>"; };
+		A1B2C3D40000000000000009 /* StickerAudioConverter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StickerAudioConverter.swift; sourceTree = "<group>"; };
+		A1B2C3D40000000000000014 /* StickerOpusEncoder.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = StickerOpusEncoder.m; sourceTree = "<group>"; };
+		A1B2C3D40000000000000015 /* StickerOpusEncoder.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = StickerOpusEncoder.h; sourceTree = "<group>"; };
+		A1B2C3D40000000000000019 /* Frameworks/WebP.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = Frameworks/WebP.xcframework; sourceTree = "<group>"; };
+		A1B2C3D4000000000000001B /* Frameworks/SharpYuv.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = Frameworks/SharpYuv.xcframework; sourceTree = "<group>"; };
+		A1B2C3D4000000000000001D /* Frameworks/WebPMux.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = Frameworks/WebPMux.xcframework; sourceTree = "<group>"; };
+		A1B2C3D4000000000000001F /* Frameworks/WebPDemux.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = Frameworks/WebPDemux.xcframework; sourceTree = "<group>"; };
+		A1B2C3D40000000000000021 /* Frameworks/libopus.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = Frameworks/libopus.xcframework; sourceTree = "<group>"; };
+		B74A45AF97FBA3E3D644295D /* SoundData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundData.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -210,7 +126,11 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8ABEBD8421029767005F348C /* WebP.framework in Frameworks */,
+				A1B2C3D40000000000000018 /* Frameworks/WebP.xcframework in Frameworks */,
+				A1B2C3D4000000000000001A /* Frameworks/SharpYuv.xcframework in Frameworks */,
+				A1B2C3D4000000000000001C /* Frameworks/WebPMux.xcframework in Frameworks */,
+				A1B2C3D4000000000000001E /* Frameworks/WebPDemux.xcframework in Frameworks */,
+				A1B2C3D40000000000000020 /* Frameworks/libopus.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -254,6 +174,11 @@
 		8A22EE021F9A9F40003A7F21 /* WAStickersThirdParty */ = {
 			isa = PBXGroup;
 			children = (
+				A1B2C3D40000000000000002 /* StickerLibrary.swift */,
+				A1B2C3D40000000000000004 /* AnimatedStickerImporter.swift */,
+				A1B2C3D40000000000000009 /* StickerAudioConverter.swift */,
+				A1B2C3D40000000000000014 /* StickerOpusEncoder.m */,
+				A1B2C3D40000000000000015 /* StickerOpusEncoder.h */,
 				8A22EE031F9A9F40003A7F21 /* AppDelegate.swift */,
 				8ACB6A971FE9CB7700A564BB /* Limits.swift */,
 				B74A45AF97FBA3E3D644295D /* SoundData.swift */,
@@ -265,7 +190,6 @@
 				8A18E33E1FBA7DC50082201D /* WebPManager.swift */,
 				8A22EE071F9A9F40003A7F21 /* Main.storyboard */,
 				8A18E33C1FBA793F0082201D /* sticker_packs.wasticker */,
-				8A26A6A71FEB2E2400256DE8 /* SampleStickers */,
 				8ADA60721FD71C8D006C9BBA /* UI */,
 				8A18E2F31FB3B4840082201D /* WebP */,
 				8A22EE0A1F9A9F40003A7F21 /* Assets.xcassets */,
@@ -276,68 +200,15 @@
 			path = WAStickersThirdParty;
 			sourceTree = "<group>";
 		};
-		8A26A6A71FEB2E2400256DE8 /* SampleStickers */ = {
-			isa = PBXGroup;
-			children = (
-				055CF8EF25C117C90071BA8D /* 01_SendingLove.webp */,
-				055CF8F525C117C90071BA8D /* tray_TogetherAtHome.png */,
-				055CF8E125C117C80071BA8D /* 02_WellDoThisTogether.webp */,
-				055CF8F325C117C90071BA8D /* 03_Heart.webp */,
-				055CF8EC25C117C90071BA8D /* 04_AirHighFive.webp */,
-				055CF8EA25C117C80071BA8D /* 05_GroupVideoCalling.webp */,
-				055CF8E625C117C80071BA8D /* 06_StayConnected.webp */,
-				055CF8F625C117C90071BA8D /* 07_OK.webp */,
-				055CF8F025C117C90071BA8D /* 08_AreYouOK.webp */,
-				055CF8F425C117C90071BA8D /* 09_StayingHomeMug.webp */,
-				055CF8E325C117C80071BA8D /* 10_WorkingFromBed.webp */,
-				055CF8E525C117C80071BA8D /* 11_StayCalm.webp */,
-				055CF8ED25C117C90071BA8D /* 12_Gymnastics.webp */,
-				055CF8EE25C117C90071BA8D /* 13_DoubleChecking.webp */,
-				055CF8E725C117C80071BA8D /* 14_CatOnTheLaptop.webp */,
-				055CF8E825C117C80071BA8D /* 15_WorkingFromHomeF.webp */,
-				055CF8F125C117C90071BA8D /* 16_WorkingFromHomeM.webp */,
-				055CF8E225C117C80071BA8D /* 17_WashingHands.webp */,
-				055CF8E925C117C80071BA8D /* 18_DontTouchYourFace.webp */,
-				055CF8E425C117C80071BA8D /* 19_SocialDistancing.webp */,
-				055CF8EB25C117C80071BA8D /* 20_SuperheroNurse.webp */,
-				055CF8F225C117C90071BA8D /* 21_YouAreMyHero.webp */,
-				8AC234882146F63D00E3667B /* tray_Cuppy.png */,
-				8AC234942146F65100E3667B /* 01_Cuppy_smile.png */,
-				8AC234962146F65200E3667B /* 02_Cuppy_lol.png */,
-				8AC234972146F65200E3667B /* 03_Cuppy_rofl.png */,
-				8AC2349B2146F65300E3667B /* 04_Cuppy_sad.png */,
-				8AC2349F2146F65400E3667B /* 05_Cuppy_cry.png */,
-				8AC2348B2146F65000E3667B /* 06_Cuppy_love.png */,
-				8AC2348F2146F65100E3667B /* 07_Cuppy_hate.png */,
-				8AC234982146F65200E3667B /* 08_Cuppy_lovewithmug.png */,
-				8AC2348C2146F65000E3667B /* 09_Cuppy_lovewithcookie.png */,
-				8AC2348E2146F65100E3667B /* 10_Cuppy_hmm.png */,
-				8AC235032149FA2F00E3667B /* 11_Cuppy_upset.png */,
-				8AC234922146F65100E3667B /* 12_Cuppy_angry.png */,
-				8AC2349A2146F65200E3667B /* 13_Cuppy_curious.png */,
-				8AC234902146F65100E3667B /* 14_Cuppy_weird.png */,
-				8AC2348D2146F65100E3667B /* 15_Cuppy_bluescreen.png */,
-				8AC2349C2146F65300E3667B /* 16_Cuppy_angry.png */,
-				8AC234A22146F65400E3667B /* 17_Cuppy_tired.png */,
-				8AC2349E2146F65400E3667B /* 18_Cuppy_workhard.png */,
-				8AC234A02146F65400E3667B /* 19_Cuppy_shine.png */,
-				8AC234A12146F65400E3667B /* 20_Cuppy_disgusting.png */,
-				8AC234952146F65200E3667B /* 21_Cuppy_hi.png */,
-				8AC234912146F65100E3667B /* 22_Cuppy_bye.png */,
-				8AC234932146F65100E3667B /* 23_Cuppy_greentea.png */,
-				8AC234992146F65200E3667B /* 24_Cuppy_phone.png */,
-				8AC2349D2146F65300E3667B /* 25_Cuppy_battery.png */,
-				506E9DB45113A7AFD138C20C /* cuppy_chime.opus */,
-				AAE8B7CFAA3EB29EF93D8DA8 /* cuppy_giggle.m4a */,
-			);
-			name = SampleStickers;
-			sourceTree = "<group>";
-		};
 		8A40BE481FB100C3003AD704 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
 				8A18E2F91FB3B5D00082201D /* libz.tbd */,
-				8ABEBD8321029766005F348C /* WebP.framework */,
+				A1B2C3D40000000000000019 /* Frameworks/WebP.xcframework */,
+				A1B2C3D4000000000000001B /* Frameworks/SharpYuv.xcframework */,
+				A1B2C3D4000000000000001D /* Frameworks/WebPMux.xcframework */,
+				A1B2C3D4000000000000001F /* Frameworks/WebPDemux.xcframework */,
+				A1B2C3D40000000000000021 /* Frameworks/libopus.xcframework */,
 				8A18E2F81FB3B5CC0082201D /* MobileCoreServices.framework */,
 				8A18E2F71FB3B5C60082201D /* Accelerate.framework */,
 				8A18E2F61FB3B5C10082201D /* ImageIO.framework */,
@@ -386,6 +257,8 @@
 			dependencies = (
 			);
 			name = WAStickersThirdParty;
+			packageProductDependencies = (
+			);
 			productName = WAStickersThirdParty;
 			productReference = 8A22EE001F9A9F40003A7F21 /* WAStickersThirdParty.app */;
 			productType = "com.apple.product-type.application";
@@ -421,6 +294,8 @@
 				Base,
 			);
 			mainGroup = 8A22EDF71F9A9F40003A7F21;
+			packageReferences = (
+			);
 			productRefGroup = 8A22EE011F9A9F40003A7F21 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -435,63 +310,12 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				055CF90225C117C90071BA8D /* 04_AirHighFive.webp in Resources */,
-				8AC234A72146F65500E3667B /* 10_Cuppy_hmm.png in Resources */,
-				8AC234B92146F65500E3667B /* 19_Cuppy_shine.png in Resources */,
-				055CF8F925C117C90071BA8D /* 10_WorkingFromBed.webp in Resources */,
 				8A27F12F1FD9E733001B2BBD /* SecondaryTextTableViewCell.xib in Resources */,
-				8AC234B52146F65500E3667B /* 16_Cuppy_angry.png in Resources */,
-				8AC234B12146F65500E3667B /* 08_Cuppy_lovewithmug.png in Resources */,
-				8AC234B72146F65500E3667B /* 18_Cuppy_workhard.png in Resources */,
-				8AC234892146F63D00E3667B /* tray_Cuppy.png in Resources */,
 				8A27F11C1FD73DD0001B2BBD /* StickerPackTableViewCell.xib in Resources */,
-				8AC234A92146F65500E3667B /* 14_Cuppy_weird.png in Resources */,
-				055CF8FC25C117C90071BA8D /* 06_StayConnected.webp in Resources */,
-				8AC234AD2146F65500E3667B /* 01_Cuppy_smile.png in Resources */,
-				055CF90525C117C90071BA8D /* 01_SendingLove.webp in Resources */,
-				8AC234AA2146F65500E3667B /* 22_Cuppy_bye.png in Resources */,
-				055CF8FE25C117C90071BA8D /* 15_WorkingFromHomeF.webp in Resources */,
-				8AC234A52146F65500E3667B /* 09_Cuppy_lovewithcookie.png in Resources */,
-				055CF90325C117C90071BA8D /* 12_Gymnastics.webp in Resources */,
-				055CF90B25C117C90071BA8D /* tray_TogetherAtHome.png in Resources */,
-				8AC234AE2146F65500E3667B /* 21_Cuppy_hi.png in Resources */,
-				8AC234B82146F65500E3667B /* 05_Cuppy_cry.png in Resources */,
-				055CF90125C117C90071BA8D /* 20_SuperheroNurse.webp in Resources */,
-				8AC234A82146F65500E3667B /* 07_Cuppy_hate.png in Resources */,
-				8AC234B02146F65500E3667B /* 03_Cuppy_rofl.png in Resources */,
-				055CF90925C117C90071BA8D /* 03_Heart.webp in Resources */,
-				055CF90725C117C90071BA8D /* 16_WorkingFromHomeM.webp in Resources */,
-				055CF8FB25C117C90071BA8D /* 11_StayCalm.webp in Resources */,
 				8A22EE0E1F9A9F40003A7F21 /* LaunchScreen.storyboard in Resources */,
-				055CF90A25C117C90071BA8D /* 09_StayingHomeMug.webp in Resources */,
-				055CF8FD25C117C90071BA8D /* 14_CatOnTheLaptop.webp in Resources */,
-				055CF90C25C117C90071BA8D /* 07_OK.webp in Resources */,
-				055CF8FA25C117C90071BA8D /* 19_SocialDistancing.webp in Resources */,
 				8A22EE0B1F9A9F40003A7F21 /* Assets.xcassets in Resources */,
-				055CF90025C117C90071BA8D /* 05_GroupVideoCalling.webp in Resources */,
-				055CF8F825C117C90071BA8D /* 17_WashingHands.webp in Resources */,
-				055CF90625C117C90071BA8D /* 08_AreYouOK.webp in Resources */,
-				055CF90825C117C90071BA8D /* 21_YouAreMyHero.webp in Resources */,
-				8AC235042149FA3000E3667B /* 11_Cuppy_upset.png in Resources */,
-				8AC234AB2146F65500E3667B /* 12_Cuppy_angry.png in Resources */,
-				055CF8FF25C117C90071BA8D /* 18_DontTouchYourFace.webp in Resources */,
-				8AC234B42146F65500E3667B /* 04_Cuppy_sad.png in Resources */,
 				8A27F1311FD9E987001B2BBD /* LinkTableViewCell.xib in Resources */,
-				8AC234AF2146F65500E3667B /* 02_Cuppy_lol.png in Resources */,
-				8AC234A42146F65500E3667B /* 06_Cuppy_love.png in Resources */,
-				055CF90425C117C90071BA8D /* 13_DoubleChecking.webp in Resources */,
-				055CF8F725C117C90071BA8D /* 02_WellDoThisTogether.webp in Resources */,
 				8A22EE091F9A9F40003A7F21 /* Main.storyboard in Resources */,
-				8AC234B32146F65500E3667B /* 13_Cuppy_curious.png in Resources */,
-				8AC234B22146F65500E3667B /* 24_Cuppy_phone.png in Resources */,
-				8AC234B62146F65500E3667B /* 25_Cuppy_battery.png in Resources */,
-				8AC234BB2146F65500E3667B /* 17_Cuppy_tired.png in Resources */,
-				8AC234BA2146F65500E3667B /* 20_Cuppy_disgusting.png in Resources */,
-				8A18E33D1FBA793F0082201D /* sticker_packs.wasticker in Resources */,
-				60AE1742EC8A0062E5EC0287 /* cuppy_chime.opus in Resources */,
-				C5D6F6776DF85A66F668D229 /* cuppy_giggle.m4a in Resources */,
-				8AC234A62146F65500E3667B /* 15_Cuppy_bluescreen.png in Resources */,
-				8AC234AC2146F65500E3667B /* 23_Cuppy_greentea.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -505,6 +329,10 @@
 				8A27F11E1FD73DE2001B2BBD /* StickerPackTableViewCell.swift in Sources */,
 				8A27F1201FD7444B001B2BBD /* StickerPackViewController.swift in Sources */,
 				8A18E3351FBA5CA90082201D /* StickerPackManager.swift in Sources */,
+				A1B2C3D40000000000000001 /* StickerLibrary.swift in Sources */,
+				A1B2C3D40000000000000003 /* AnimatedStickerImporter.swift in Sources */,
+				A1B2C3D40000000000000008 /* StickerAudioConverter.swift in Sources */,
+				A1B2C3D40000000000000013 /* StickerOpusEncoder.m in Sources */,
 				8A27F1331FD9EA08001B2BBD /* LinkTableViewCell.swift in Sources */,
 				8A18E2F01FB3B47D0082201D /* YYFrameImage.m in Sources */,
 				8A27F12B1FD9E025001B2BBD /* StickerPackInfoViewController.swift in Sources */,
@@ -656,7 +484,8 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
-				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
@@ -668,15 +497,24 @@
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = NO;
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = 57T9237FN3;
+				DEVELOPMENT_TEAM = 8XWB6322TF;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)",
+					"$(PROJECT_DIR)/Frameworks",
+				);
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Frameworks/WebP.xcframework/ios-arm64_armv7_armv7s/Headers",
+					"$(PROJECT_DIR)/Frameworks/libopus.xcframework/ios-arm64/libopus.framework/Headers",
 				);
 				INFOPLIST_FILE = WAStickersThirdParty/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = WA.WAStickersThirdParty;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = DR.WAStickers;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "WAStickersThirdParty/WAStickersThirdParty-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -692,15 +530,24 @@
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = NO;
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = 57T9237FN3;
+				DEVELOPMENT_TEAM = 8XWB6322TF;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)",
+					"$(PROJECT_DIR)/Frameworks",
+				);
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Frameworks/WebP.xcframework/ios-arm64_armv7_armv7s/Headers",
+					"$(PROJECT_DIR)/Frameworks/libopus.xcframework/ios-arm64/libopus.framework/Headers",
 				);
 				INFOPLIST_FILE = WAStickersThirdParty/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = WA.WAStickersThirdParty;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = DR.WAStickers;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "WAStickersThirdParty/WAStickersThirdParty-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;

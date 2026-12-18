@@ -1,4 +1,4 @@
-//
+ //
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // All rights reserved.
 //
@@ -10,7 +10,7 @@ import UIKit
 
 extension UIAlertController {
     func addSpinner() {
-        let activity: UIActivityIndicatorView = UIActivityIndicatorView(style: .gray)
+        let activity: UIActivityIndicatorView = UIActivityIndicatorView(style: .medium)
         view.addSubview(activity)
 
         activity.translatesAutoresizingMaskIntoConstraints = false

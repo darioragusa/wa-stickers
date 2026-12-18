@@ -151,6 +151,9 @@ class ImageData {
         guard imageData.bytesSize > 0 else {
             throw StickerPackError.invalidImage
         }
+        guard let decodedImage = imageData.image else {
+            throw StickerPackError.invalidImage
+        }
         if isTray {
             guard !imageData.animated else {
                 throw StickerPackError.animatedImagesNotSupported
@@ -160,8 +163,8 @@ class ImageData {
                 throw StickerPackError.imageTooBig(imageData.bytesSize, false)
             }
 
-            guard imageData.image!.size == Limits.TrayImageDimensions else {
-                throw StickerPackError.incorrectImageSize(imageData.image!.size)
+            guard decodedImage.size == Limits.TrayImageDimensions else {
+                throw StickerPackError.incorrectImageSize(decodedImage.size)
             }
         } else {
             let isAnimated = imageData.animated
@@ -170,8 +173,8 @@ class ImageData {
                 throw StickerPackError.imageTooBig(imageData.bytesSize, isAnimated)
             }
 
-            guard imageData.image!.size == Limits.ImageDimensions else {
-                throw StickerPackError.incorrectImageSize(imageData.image!.size)
+            guard decodedImage.size == Limits.ImageDimensions else {
+                throw StickerPackError.incorrectImageSize(decodedImage.size)
             }
 
             if isAnimated {

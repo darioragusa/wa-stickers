@@ -8,6 +8,7 @@
 
 import AVFoundation
 import UIKit
+import UniformTypeIdentifiers
 
 class StickerPackViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout {
 
@@ -29,6 +30,8 @@ class StickerPackViewController: UIViewController, UICollectionViewDataSource, U
     private var bottomGradientView: GradientView = GradientView(topColor: UIColor.white.withAlphaComponent(0.0), bottomColor: UIColor.white)
     private var topDivider: UIView = UIView()
     private var soundPlayer: AVAudioPlayer?
+    private var pendingSticker: (data: Data, type: ImageDataExtension)?
+    private var choosingAudio = false
 
     private var portraitOrientation: Bool {
         let currentOrientation = UIDevice.current.orientation
@@ -48,13 +51,13 @@ class StickerPackViewController: UIViewController, UICollectionViewDataSource, U
             stickersCollectionView.isPrefetchingEnabled = false
         }
         stickersCollectionView.register(StickerCell.self, forCellWithReuseIdentifier: "StickerCell")
-        stickersCollectionView.scrollIndicatorInsets.bottom = 10
+        stickersCollectionView.scrollIndicatorInsets = UIEdgeInsets(top: 0, left: 0, bottom: 10, right: 0)
 
         itemsPerRow = portraitOrientation ? portraitItems : landscapeItems
 
         let infoButton: UIButton = UIButton(type: .infoLight)
         infoButton.addTarget(self, action: #selector(infoPressed(button:)), for: .touchUpInside)
-        navigationItem.rightBarButtonItem = UIBarButtonItem(customView: infoButton)
+        navigationItem.rightBarButtonItems = [UIBarButtonItem(barButtonSystemItem: .add, target: self, action: #selector(importSticker)), UIBarButtonItem(customView: infoButton)]
 
         bottomGradientView.isUserInteractionEnabled = false
         bottomGradientView.translatesAutoresizingMaskIntoConstraints = false
@@ -227,6 +230,122 @@ class StickerPackViewController: UIViewController, UICollectionViewDataSource, U
 
     // MARK: Targets
 
+    @objc private func importSticker() {
+        guard stickerPack.stickers.count < Limits.MaxStickersPerPack else {
+            showLibraryMessage("Un pacchetto può contenere al massimo 30 sticker.")
+            return
+        }
+        let types: [UTType] = stickerPack.animated ? [.image, .mpeg4Movie] : [.image]
+        let picker = UIDocumentPickerViewController(forOpeningContentTypes: types, asCopy: false)
+        picker.delegate = self
+        present(picker, animated: true)
+    }
+
+    private func showLibraryMessage(_ message: String) {
+        let alert = UIAlertController(title: "Sticker", message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "OK", style: .cancel))
+        present(alert, animated: true)
+    }
+
+    func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+        guard let url = urls.first else { return }
+        if choosingAudio {
+            choosingAudio = false
+            guard let pending = pendingSticker else { return }
+            pendingSticker = nil
+            let accessing = url.startAccessingSecurityScopedResource()
+            defer { if accessing { url.stopAccessingSecurityScopedResource() } }
+            do { try saveSticker(data: pending.data, type: pending.type, audio: Data(contentsOf: url)) }
+            catch { showLibraryMessage(error.localizedDescription) }
+            return
+        }
+        if !stickerPack.animated {
+            let alert = UIAlertController(title: "Testo meme", message: "Aggiungi una didascalia facoltativa.", preferredStyle: .alert)
+            alert.addTextField { $0.placeholder = "Testo"; $0.autocapitalizationType = .sentences }
+            alert.addAction(UIAlertAction(title: "Annulla", style: .cancel))
+            alert.addAction(UIAlertAction(title: "Continua", style: .default) { _ in
+                self.prepareSticker(url: url, caption: String((alert.textFields?.first?.text ?? "").prefix(100)))
+            })
+            present(alert, animated: true)
+        } else {
+            prepareSticker(url: url, caption: "")
+        }
+    }
+
+    func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+        choosingAudio = false
+        pendingSticker = nil
+    }
+
+    private func prepareSticker(url: URL, caption: String) {
+        if stickerPack.animated && url.pathExtension.lowercased() == "mp4" {
+            let alert = UIAlertController(title: "Converti video", message: "Saranno usati al massimo i primi 10 secondi. Vuoi includere l'audio del video?", preferredStyle: .alert)
+            alert.addAction(UIAlertAction(title: "Annulla", style: .cancel))
+            alert.addAction(UIAlertAction(title: "Senza audio", style: .default) { _ in self.convertSticker(url: url, caption: caption) })
+            alert.addAction(UIAlertAction(title: "Includi audio", style: .default) { _ in self.convertSticker(url: url, caption: caption, includeVideoAudio: true) })
+            present(alert, animated: true)
+        } else {
+            convertSticker(url: url, caption: caption)
+        }
+    }
+
+    private func convertSticker(url: URL, caption: String, includeVideoAudio: Bool = false) {
+        let loading = UIAlertController(title: "Preparazione sticker", message: "Attendi…", preferredStyle: .alert)
+        loading.addSpinner()
+        present(loading, animated: true)
+        let animated = stickerPack.animated
+        Task {
+            let result: Result<(Data, ImageDataExtension, Data?), Error>
+            do {
+                let converted = try await Task.detached(priority: .userInitiated) {
+                    let (data, type) = try await StickerImageImporter.load(url, animated: animated, caption: caption)
+                    let audio = includeVideoAudio ? try await StickerAudioConverter.opus(from: url) : nil
+                    return (data, type, audio)
+                }.value
+                result = .success(converted)
+            } catch {
+                result = .failure(error)
+            }
+            loading.dismiss(animated: true) {
+                switch result {
+                case .success(let (data, type, audio)):
+                    if let audio = audio {
+                        do { try self.saveSticker(data: data, type: type, audio: audio) }
+                        catch { self.showLibraryMessage(error.localizedDescription) }
+                    } else {
+                        self.offerAudio(data: data, type: type)
+                    }
+                case .failure(let error): self.showLibraryMessage(error.localizedDescription)
+                }
+            }
+        }
+    }
+
+    private func offerAudio(data: Data, type: ImageDataExtension) {
+            let alert = UIAlertController(title: "Audio", message: "Vuoi associare un file Opus o M4A compatibile?", preferredStyle: .alert)
+            alert.addAction(UIAlertAction(title: "Senza audio", style: .default) { _ in
+                do { try self.saveSticker(data: data, type: type, audio: nil) }
+                catch { self.showLibraryMessage(error.localizedDescription) }
+            })
+            alert.addAction(UIAlertAction(title: "Scegli audio", style: .default) { _ in
+                self.pendingSticker = (data, type)
+                self.choosingAudio = true
+                let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.data], asCopy: false)
+                picker.delegate = self
+                self.present(picker, animated: true)
+            })
+            alert.addAction(UIAlertAction(title: "Annulla", style: .cancel))
+            present(alert, animated: true)
+    }
+
+    private func saveSticker(data: Data, type: ImageDataExtension, audio: Data?) throws {
+        try stickerPack.addSticker(imageData: data, type: type, emojis: nil, accessibilityText: nil, soundData: audio)
+        do { try StickerLibrary.shared.save(stickerPack) }
+        catch { stickerPack.stickers.removeLast(); throw error }
+        stickersCollectionView.reloadData()
+        stickerPackPublisherLabel.text = "\(stickerPack.publisher) • \(stickerPack.formattedSize)"
+    }
+
     func showActionSheet(withSticker sticker: Sticker, overCell cell: UICollectionViewCell) {
         var message: String?
 
@@ -263,6 +382,18 @@ class StickerPackViewController: UIViewController, UICollectionViewDataSource, U
                 self.playSound(soundData)
             }))
         }
+        actionSheet.addAction(UIAlertAction(title: "Elimina sticker", style: .destructive, handler: { _ in
+            guard let index = self.stickersCollectionView.indexPath(for: cell)?.item else { return }
+            let removed = self.stickerPack.stickers.remove(at: index)
+            do {
+                try StickerLibrary.shared.save(self.stickerPack)
+                self.stickersCollectionView.reloadData()
+                self.stickerPackPublisherLabel.text = "\(self.stickerPack.publisher) • \(self.stickerPack.formattedSize)"
+            } catch {
+                self.stickerPack.stickers.insert(removed, at: index)
+                self.showLibraryMessage(error.localizedDescription)
+            }
+        }))
         actionSheet.addAction(UIAlertAction(title: "Cancel", style: .cancel))
 
         if let stickerImage = sticker.imageData.image {
@@ -303,6 +434,10 @@ class StickerPackViewController: UIViewController, UICollectionViewDataSource, U
     }
 
     @objc func addButtonPressed(button: AquaButton) {
+        guard stickerPack.stickers.count >= Limits.MinStickersPerPack else {
+            showLibraryMessage("Sono necessari almeno 3 sticker per aggiungere il pacchetto a WhatsApp.")
+            return
+        }
         let loadingAlert: UIAlertController = UIAlertController(title: "Sending to WhatsApp", message: "\n\n", preferredStyle: .alert)
         loadingAlert.addSpinner()
         present(loadingAlert, animated: true)
@@ -329,3 +464,5 @@ class StickerPackViewController: UIViewController, UICollectionViewDataSource, U
         present(activityViewController, animated: true)
     }
 }
+
+extension StickerPackViewController: UIDocumentPickerDelegate {}

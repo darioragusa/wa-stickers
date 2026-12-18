@@ -15,7 +15,7 @@
  An array of NSNumber objects, shows the best order for path scale search.
  e.g. iPhone3GS:@[@1,@2,@3] iPhone5:@[@2,@3,@1]  iPhone6 Plus:@[@3,@2,@1]
  */
-static NSArray *_NSBundlePreferredScales() {
+static NSArray *_NSBundlePreferredScales(void) {
     static NSArray *scales;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
@@ -244,8 +244,8 @@ static CGFloat _NSStringPathScale(NSString *string) {
     
     /*
      http://opensource.apple.com/source/WebCore/WebCore-7600.1.25/platform/graphics/cg/ImageSourceCG.cpp
-     Many annoying ads specify a 0 duration to make an image flash as quickly as 
-     possible. We follow Safari and Firefox's behavior and use a duration of 100 ms 
+     Many annoying ads specify a 0 duration to make an image flash as quickly as
+     possible. We follow Safari and Firefox's behavior and use a duration of 100 ms
      for any frames that specify a duration of <= 10 ms.
      See <rdar://problem/7689300> and <http://webkit.org/b/36082> for more information.
      

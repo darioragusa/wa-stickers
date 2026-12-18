@@ -12,8 +12,6 @@ class RoundedButton: UIButton {
     override init(frame: CGRect) {
         super.init(frame: frame)
 
-        adjustsImageWhenHighlighted = false
-
         layer.masksToBounds = true
         layer.cornerRadius = 10.0
 
@@ -22,6 +20,11 @@ class RoundedButton: UIButton {
 
     required init?(coder aDecoder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        imageView?.transform = CGAffineTransform(translationX: -25, y: 0)
     }
 }
 
@@ -52,14 +55,11 @@ class AquaButton: RoundedButton {
     override init(frame: CGRect) {
         super.init(frame: frame)
 
-        adjustsImageWhenHighlighted = false
-
         backgroundColor = UIColor(red: 0.0, green: 0.5, blue: 1.0, alpha: 1.0)
 
         imageView!.tintColor = .white
         setTitleColor(UIColor.white.withAlphaComponent(0.5), for: .highlighted)
         setTitleColor(UIColor.lightGray.withAlphaComponent(1.0), for: .disabled)
-        imageEdgeInsets.left = -25
     }
 
     required init?(coder aDecoder: NSCoder) {
@@ -95,8 +95,6 @@ class GrayRoundedButton: RoundedButton {
     override init(frame: CGRect) {
         super.init(frame: frame)
 
-        adjustsImageWhenHighlighted = false
-
         backgroundColor = UIColor(red: 0.973, green: 0.969, blue: 0.988, alpha: 1.0)
         layer.borderColor = UIColor.black.withAlphaComponent(0.1).cgColor
         layer.borderWidth = 1.0
@@ -104,7 +102,6 @@ class GrayRoundedButton: RoundedButton {
         imageView!.tintColor = aquaColor
         setTitleColor(aquaColor, for: .normal)
         setTitleColor(aquaColor.withAlphaComponent(0.5), for: .highlighted)
-        imageEdgeInsets.left = -25
     }
 
     required init?(coder aDecoder: NSCoder) {

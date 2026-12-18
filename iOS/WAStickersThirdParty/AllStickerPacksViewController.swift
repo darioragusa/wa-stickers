@@ -7,12 +7,12 @@
 //
 
 import UIKit
+import UniformTypeIdentifiers
 
 class AllStickerPacksViewController: UIViewController {
 
     @IBOutlet private weak var stickerPacksTableView: UITableView!
 
-    private var needsFetchStickerPacks = true
     private var stickerPacks: [StickerPack] = []
     private var selectedIndex: IndexPath?
 
@@ -25,6 +25,8 @@ class AllStickerPacksViewController: UIViewController {
         navigationController?.navigationBar.alpha = 0.0
         stickerPacksTableView.register(UINib(nibName: "StickerPackTableViewCell", bundle: nil), forCellReuseIdentifier: "StickerPackCell")
         stickerPacksTableView.tableFooterView = UIView()
+        navigationItem.rightBarButtonItem = UIBarButtonItem(barButtonSystemItem: .add, target: self, action: #selector(libraryActions))
+        navigationController?.navigationBar.alpha = 1.0
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -33,43 +35,79 @@ class AllStickerPacksViewController: UIViewController {
         if let selectedIndex = selectedIndex {
             stickerPacksTableView.deselectRow(at: selectedIndex, animated: true)
         }
-    }
-
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        if needsFetchStickerPacks {
-            let alert: UIAlertController = UIAlertController(title: "Don't ship this sample app!", message: "If you want to ship your sticker packs to the App Store, create your own app with its own user interface. Your app must have minimum to no resemblance to this sample app.", preferredStyle: .alert)
-            alert.addAction(UIAlertAction(title: "OK", style: .cancel, handler: { action in
-                self.needsFetchStickerPacks = false
-                self.fetchStickerPacks()
-            }))
-            present(alert, animated: true)
-        }
+        fetchStickerPacks()
     }
 
     private func fetchStickerPacks() {
-        let loadingAlert = UIAlertController(title: "Loading sticker packs", message: "\n\n", preferredStyle: .alert)
-        loadingAlert.addSpinner()
-        present(loadingAlert, animated: true)
-
         do {
-            try StickerPackManager.fetchStickerPacks(fromJSON: StickerPackManager.stickersJSON(contentsOfFile: "sticker_packs")) { stickerPacks in
-                loadingAlert.dismiss(animated: false) {
-                    self.navigationController?.navigationBar.alpha = 1.0
+            stickerPacks = try StickerLibrary.shared.packs()
+            stickerPacksTableView.reloadData()
+        } catch { showError(error) }
+    }
 
-                    if stickerPacks.count > 1 {
-                        self.stickerPacks = stickerPacks
-                        self.stickerPacksTableView.reloadData()
-                    } else {
-                        self.show(stickerPack: stickerPacks[0], animated: false)
-                    }
+    private func showError(_ error: Error) {
+        let alert = UIAlertController(title: "Errore", message: error.localizedDescription, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "OK", style: .cancel))
+        present(alert, animated: true)
+    }
+
+    @objc private func libraryActions() {
+        let menu = UIAlertController(title: "Libreria sticker", message: nil, preferredStyle: .actionSheet)
+        menu.addAction(UIAlertAction(title: "Nuovo pacchetto statico", style: .default) { _ in self.createPack(animated: false) })
+        menu.addAction(UIAlertAction(title: "Nuovo pacchetto animato", style: .default) { _ in self.createPack(animated: true) })
+        menu.addAction(UIAlertAction(title: "Esporta database", style: .default) { _ in
+            do {
+                let url = try StickerLibrary.shared.exportDatabase()
+                let share = UIActivityViewController(activityItems: [url], applicationActivities: nil)
+                share.completionWithItemsHandler = { _, _, _, _ in try? FileManager.default.removeItem(at: url) }
+                share.popoverPresentationController?.barButtonItem = self.navigationItem.rightBarButtonItem
+                self.present(share, animated: true)
+            } catch { self.showError(error) }
+        })
+        menu.addAction(UIAlertAction(title: "Importa database", style: .default) { _ in
+            let confirm = UIAlertController(title: "Sostituire la libreria?", message: "Il database importato sostituirà tutti i pacchetti attuali. Esporta prima un backup se vuoi conservarli.", preferredStyle: .alert)
+            confirm.addAction(UIAlertAction(title: "Annulla", style: .cancel))
+            confirm.addAction(UIAlertAction(title: "Importa", style: .destructive) { _ in
+                let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.data], asCopy: false)
+                picker.delegate = self
+                self.present(picker, animated: true)
+            })
+            self.present(confirm, animated: true)
+        })
+        menu.addAction(UIAlertAction(title: "Annulla", style: .cancel))
+        menu.popoverPresentationController?.barButtonItem = navigationItem.rightBarButtonItem
+        present(menu, animated: true)
+    }
+
+    private func createPack(animated: Bool) {
+        let alert = UIAlertController(title: "Nuovo pacchetto", message: animated ? "Sticker animati" : "Sticker statici", preferredStyle: .alert)
+        alert.addTextField { $0.placeholder = "Nome pacchetto" }
+        alert.addTextField { $0.placeholder = "Autore" }
+        alert.addAction(UIAlertAction(title: "Annulla", style: .cancel))
+        alert.addAction(UIAlertAction(title: "Crea", style: .default) { _ in
+            do {
+                let format = UIGraphicsImageRendererFormat(); format.scale = 1
+                let tray = UIGraphicsImageRenderer(size: CGSize(width: 96, height: 96), format: format).image { context in
+                    UIColor(red: 0, green: 0.5, blue: 1, alpha: 1).setFill()
+                    context.fill(CGRect(x: 0, y: 0, width: 96, height: 96))
                 }
-            }
-        } catch StickerPackError.fileNotFound {
-            fatalError("sticker_packs.wasticker not found.")
-        } catch {
-            fatalError(error.localizedDescription)
-        }
+                guard let png = tray.pngData() else { throw StickerPackError.invalidImage }
+                let pack = try StickerPack(identifier: UUID().uuidString, name: (alert.textFields?[0].text ?? "").trimmingCharacters(in: .whitespacesAndNewlines), publisher: (alert.textFields?[1].text ?? "").trimmingCharacters(in: .whitespacesAndNewlines), trayImagePNGData: png, publisherWebsite: nil, privacyPolicyWebsite: nil, licenseAgreementWebsite: nil)
+                pack.animated = animated
+                try StickerLibrary.shared.save(pack)
+                self.fetchStickerPacks()
+                self.show(stickerPack: pack, animated: true)
+            } catch { self.showError(error) }
+        })
+        present(alert, animated: true)
+    }
+
+    func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+        guard let url = urls.first else { return }
+        do {
+            try StickerLibrary.shared.importDatabase(from: url)
+            fetchStickerPacks()
+        } catch { showError(error) }
     }
 
     private func show(stickerPack: StickerPack, animated: Bool) {
@@ -83,7 +121,7 @@ class AllStickerPacksViewController: UIViewController {
             let stickerPack = sender as? StickerPack {
             vc.title = stickerPack.name
             vc.stickerPack = stickerPack
-            vc.navigationItem.hidesBackButton = stickerPacks.count <= 1
+            vc.navigationItem.hidesBackButton = false
         }
     }
 
@@ -146,10 +184,18 @@ extension AllStickerPacksViewController: UITableViewDataSource {
 
       let addButton = UIButton(type: .contactAdd)
       addButton.tag = indexPath.row
-      addButton.isEnabled = Interoperability.canSend()
+      addButton.isEnabled = Interoperability.canSend() && stickerPacks[indexPath.row].stickers.count >= Limits.MinStickersPerPack
       addButton.addTarget(self, action: #selector(addButtonTapped(button:)), for: .touchUpInside)
       cell.accessoryView = addButton
 
       return cell
   }
+
+  func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
+      guard editingStyle == .delete else { return }
+      do { try StickerLibrary.shared.delete(stickerPacks[indexPath.row]); fetchStickerPacks() }
+      catch { showError(error) }
+  }
 }
+
+extension AllStickerPacksViewController: UIDocumentPickerDelegate {}
