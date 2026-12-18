@@ -1,5 +1,7 @@
 import UIKit
 import SQLite3
+import ImageIO
+import UniformTypeIdentifiers
 
 /// SQLite is kept in Application Support, not in an iCloud-synchronised directory:
 /// copying a live database with iCloud Drive is not a safe synchronisation strategy.
@@ -91,6 +93,19 @@ final class StickerLibrary {
         try save(pack, in: db)
     }
 
+    func updateTrayImage(_ png: Data, for pack: StickerPack) throws -> StickerPack {
+        let updated = try StickerPack(identifier: pack.identifier, name: pack.name, publisher: pack.publisher,
+                                      trayImagePNGData: png, publisherWebsite: pack.publisherWebsite,
+                                      privacyPolicyWebsite: pack.privacyPolicyWebsite, licenseAgreementWebsite: pack.licenseAgreementWebsite)
+        updated.animated = pack.animated
+        updated.stickers = pack.stickers
+        let db = try open(url); defer { sqlite3_close(db) }
+        let query = try statement(db, "UPDATE packs SET tray = ? WHERE id = ?"); defer { sqlite3_finalize(query) }
+        bind(png, 1, query); bind(pack.identifier, 2, query)
+        guard sqlite3_step(query) == SQLITE_DONE, sqlite3_changes(db) == 1 else { throw LibraryError.database }
+        return updated
+    }
+
     private func save(_ pack: StickerPack, in db: OpaquePointer) throws {
         try execute(db, "BEGIN IMMEDIATE")
         do {
@@ -179,9 +194,20 @@ enum LibraryError: LocalizedError {
 }
 
 enum StickerImageImporter {
+    private static func isCompliantPNG(_ input: Data, image: UIImage, size: CGSize, maximumBytes: Int, isTray: Bool) -> Bool {
+        guard input.count <= maximumBytes, image.imageOrientation == .up,
+              let cgImage = image.cgImage, cgImage.width == Int(size.width), cgImage.height == Int(size.height),
+              let source = CGImageSourceCreateWithData(input as CFData, nil),
+              CGImageSourceGetType(source) as String? == UTType.png.identifier,
+              CGImageSourceGetStatus(source) == .statusComplete, CGImageSourceGetCount(source) == 1,
+              CGImageSourceGetStatusAtIndex(source, 0) == .statusComplete else { return false }
+        return (try? ImageData.imageDataIfCompliant(rawData: input, extensionType: .png, isTray: isTray)) != nil
+    }
+
     static func png(_ image: UIImage, size: CGFloat) throws -> Data {
         let format = UIGraphicsImageRendererFormat(); format.scale = 1; format.opaque = false
-        let output = UIGraphicsImageRenderer(size: CGSize(width: size, height: size), format: format).image { _ in
+        let output = UIGraphicsImageRenderer(size: CGSize(width: size, height: size), format: format).image { context in
+            context.cgContext.interpolationQuality = .high
             let scale = min(size / image.size.width, size / image.size.height)
             let dimensions = CGSize(width: image.size.width * scale, height: image.size.height * scale)
             image.draw(in: CGRect(x: (size - dimensions.width) / 2, y: (size - dimensions.height) / 2, width: dimensions.width, height: dimensions.height))
@@ -190,32 +216,53 @@ enum StickerImageImporter {
         return data
     }
 
+    static func trayPNG(_ url: URL) throws -> Data {
+        let accessing = url.startAccessingSecurityScopedResource()
+        defer { if accessing { url.stopAccessingSecurityScopedResource() } }
+        let input = try Data(contentsOf: url)
+        guard let image = UIImage(data: input), image.size.width > 0, image.size.height > 0 else { throw LibraryError.unsupportedMedia }
+        if isCompliantPNG(input, image: image, size: Limits.TrayImageDimensions,
+                          maximumBytes: Limits.MaxTrayImageFileSize, isTray: true) { return input }
+        let rendered = try png(image, size: Limits.TrayImageDimensions.width)
+        if rendered.count <= Limits.MaxTrayImageFileSize { return rendered }
+        if let resized = UIImage(data: rendered),
+           let optimized = StickerPNGQuantizer.png(for: resized, maximumBytes: UInt(Limits.MaxTrayImageFileSize)) {
+            return optimized
+        }
+        throw LibraryError.imageTooLarge
+    }
+
     static func load(_ url: URL, animated: Bool, caption: String = "") async throws -> (Data, ImageDataExtension) {
         let accessing = url.startAccessingSecurityScopedResource()
         defer { if accessing { url.stopAccessingSecurityScopedResource() } }
         if animated { return (try await AnimatedStickerImporter.load(url), .webp) }
         let input = try Data(contentsOf: url)
         guard let image = UIImage(data: input) else { throw LibraryError.unsupportedMedia }
-        // Reduce image detail progressively when lossless PNG alone is too large.
-        // The encoded canvas remains 512×512, including for the smallest source.
-        for dimension in [512, 384, 256, 192, 128, 96, 64, 32] {
-            let reducedData = try png(image, size: CGFloat(dimension))
-            guard let reduced = UIImage(data: reducedData) else { throw StickerPackError.invalidImage }
-            let format = UIGraphicsImageRendererFormat(); format.scale = 1; format.opaque = false
-            let output = UIGraphicsImageRenderer(size: CGSize(width: 512, height: 512), format: format).image { context in
-                context.cgContext.interpolationQuality = dimension == 512 ? .high : .none
-                reduced.draw(in: CGRect(x: 0, y: 0, width: 512, height: 512))
-                if !caption.isEmpty {
-                    let paragraph = NSMutableParagraphStyle(); paragraph.alignment = .center
-                    let attributes: [NSAttributedString.Key: Any] = [
-                        .font: UIFont.boldSystemFont(ofSize: 42), .foregroundColor: UIColor.white,
-                        .strokeColor: UIColor.black, .strokeWidth: -4, .paragraphStyle: paragraph
-                    ]
-                    (caption as NSString).draw(in: CGRect(x: 16, y: 390, width: 480, height: 110), withAttributes: attributes)
-                }
+        // Keep compliant, unmodified PNGs byte-for-byte; other formats still need conversion.
+        if caption.isEmpty, isCompliantPNG(input, image: image, size: Limits.ImageDimensions,
+                                          maximumBytes: Limits.MaxStaticStickerFileSize, isTray: false) {
+            return (input, .png)
+        }
+        let format = UIGraphicsImageRendererFormat(); format.scale = 1; format.opaque = false
+        let output = UIGraphicsImageRenderer(size: CGSize(width: 512, height: 512), format: format).image { context in
+            context.cgContext.interpolationQuality = .high
+            let scale = min(512 / image.size.width, 512 / image.size.height)
+            let dimensions = CGSize(width: image.size.width * scale, height: image.size.height * scale)
+            image.draw(in: CGRect(x: (512 - dimensions.width) / 2, y: (512 - dimensions.height) / 2,
+                                  width: dimensions.width, height: dimensions.height))
+            if !caption.isEmpty {
+                let paragraph = NSMutableParagraphStyle(); paragraph.alignment = .center
+                let attributes: [NSAttributedString.Key: Any] = [
+                    .font: UIFont.boldSystemFont(ofSize: 42), .foregroundColor: UIColor.white,
+                    .strokeColor: UIColor.black, .strokeWidth: -4, .paragraphStyle: paragraph
+                ]
+                (caption as NSString).draw(in: CGRect(x: 16, y: 390, width: 480, height: 110), withAttributes: attributes)
             }
-            guard let data = output.pngData() else { throw StickerPackError.invalidImage }
-            if data.count <= Limits.MaxStaticStickerFileSize { return (data, .png) }
+        }
+        guard let data = output.pngData() else { throw StickerPackError.invalidImage }
+        if data.count <= Limits.MaxStaticStickerFileSize { return (data, .png) }
+        if let optimized = StickerPNGQuantizer.png(for: output, maximumBytes: UInt(Limits.MaxStaticStickerFileSize)) {
+            return (optimized, .png)
         }
         throw LibraryError.imageTooLarge
     }

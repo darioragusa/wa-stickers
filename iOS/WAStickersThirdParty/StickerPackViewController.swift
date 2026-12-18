@@ -32,6 +32,7 @@ class StickerPackViewController: UIViewController, UICollectionViewDataSource, U
     private var soundPlayer: AVAudioPlayer?
     private var pendingSticker: (data: Data, type: ImageDataExtension)?
     private var choosingAudio = false
+    private var choosingTrayImage = false
 
     private var portraitOrientation: Bool {
         let currentOrientation = UIDevice.current.orientation
@@ -39,6 +40,7 @@ class StickerPackViewController: UIViewController, UICollectionViewDataSource, U
     }
 
     var stickerPack: StickerPack!
+    var suggestTrayImage = false
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -57,7 +59,7 @@ class StickerPackViewController: UIViewController, UICollectionViewDataSource, U
 
         let infoButton: UIButton = UIButton(type: .infoLight)
         infoButton.addTarget(self, action: #selector(infoPressed(button:)), for: .touchUpInside)
-        navigationItem.rightBarButtonItems = [UIBarButtonItem(barButtonSystemItem: .add, target: self, action: #selector(importSticker)), UIBarButtonItem(customView: infoButton)]
+        navigationItem.rightBarButtonItems = [UIBarButtonItem(barButtonSystemItem: .add, target: self, action: #selector(importSticker)), UIBarButtonItem(title: "Icona", style: .plain, target: self, action: #selector(importTrayImage)), UIBarButtonItem(customView: infoButton)]
 
         bottomGradientView.isUserInteractionEnabled = false
         bottomGradientView.translatesAutoresizingMaskIntoConstraints = false
@@ -167,6 +169,16 @@ class StickerPackViewController: UIViewController, UICollectionViewDataSource, U
         changeConstraints()
     }
 
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        guard suggestTrayImage else { return }
+        suggestTrayImage = false
+        let alert = UIAlertController(title: "Icona pacchetto", message: "Vuoi scegliere un'immagine per l'icona? Sarà adattata a 96×96 pixel.", preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "Più tardi", style: .cancel))
+        alert.addAction(UIAlertAction(title: "Scegli immagine", style: .default) { _ in self.importTrayImage() })
+        present(alert, animated: true)
+    }
+
     private func changeConstraints() {
         portraitConstraints.forEach { $0.isActive = portraitOrientation }
         landscapeConstraints.forEach { $0.isActive = !portraitOrientation }
@@ -230,6 +242,13 @@ class StickerPackViewController: UIViewController, UICollectionViewDataSource, U
 
     // MARK: Targets
 
+    @objc private func importTrayImage() {
+        choosingTrayImage = true
+        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.image], asCopy: false)
+        picker.delegate = self
+        present(picker, animated: true)
+    }
+
     @objc private func importSticker() {
         guard stickerPack.stickers.count < Limits.MaxStickersPerPack else {
             showLibraryMessage("Un pacchetto può contenere al massimo 30 sticker.")
@@ -249,6 +268,24 @@ class StickerPackViewController: UIViewController, UICollectionViewDataSource, U
 
     func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
         guard let url = urls.first else { return }
+        if choosingTrayImage {
+            choosingTrayImage = false
+            let loading = UIAlertController(title: "Preparazione icona", message: "Attendi…", preferredStyle: .alert)
+            loading.addSpinner()
+            present(loading, animated: true)
+            Task {
+                let result: Result<Data, Error>
+                do { result = .success(try await Task.detached(priority: .userInitiated) { try StickerImageImporter.trayPNG(url) }.value) }
+                catch { result = .failure(error) }
+                loading.dismiss(animated: true) {
+                    do {
+                        self.stickerPack = try StickerLibrary.shared.updateTrayImage(result.get(), for: self.stickerPack)
+                        self.stickerPackPublisherLabel.text = "\(self.stickerPack.publisher) • \(self.stickerPack.formattedSize)"
+                    } catch { self.showLibraryMessage(error.localizedDescription) }
+                }
+            }
+            return
+        }
         if choosingAudio {
             choosingAudio = false
             guard let pending = pendingSticker else { return }
@@ -273,6 +310,7 @@ class StickerPackViewController: UIViewController, UICollectionViewDataSource, U
     }
 
     func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+        choosingTrayImage = false
         choosingAudio = false
         pendingSticker = nil
     }

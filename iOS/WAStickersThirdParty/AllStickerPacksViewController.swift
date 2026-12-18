@@ -15,6 +15,7 @@ class AllStickerPacksViewController: UIViewController {
 
     private var stickerPacks: [StickerPack] = []
     private var selectedIndex: IndexPath?
+    private var chooseTrayForNewPack = false
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -96,6 +97,7 @@ class AllStickerPacksViewController: UIViewController {
                 pack.animated = animated
                 try StickerLibrary.shared.save(pack)
                 self.fetchStickerPacks()
+                self.chooseTrayForNewPack = true
                 self.show(stickerPack: pack, animated: true)
             } catch { self.showError(error) }
         })
@@ -121,6 +123,8 @@ class AllStickerPacksViewController: UIViewController {
             let stickerPack = sender as? StickerPack {
             vc.title = stickerPack.name
             vc.stickerPack = stickerPack
+            vc.suggestTrayImage = chooseTrayForNewPack
+            chooseTrayForNewPack = false
             vc.navigationItem.hidesBackButton = false
         }
     }

@@ -8,3 +8,4 @@
 
 #import "YYImage.h"
 #import "StickerOpusEncoder.h"
+#import "StickerPNGQuantizer.h"
