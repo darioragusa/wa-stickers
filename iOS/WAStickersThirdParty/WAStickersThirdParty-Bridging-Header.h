@@ -9,3 +9,4 @@
 #import "YYImage.h"
 #import "StickerOpusEncoder.h"
 #import "StickerPNGQuantizer.h"
+#import "StickerWebPAnimationEncoder.h"

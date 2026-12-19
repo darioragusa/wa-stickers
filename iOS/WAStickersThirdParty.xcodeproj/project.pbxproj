@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
         B12345670000000000000001 /* StickerPNGQuantizer.m in Sources */ = {isa = PBXBuildFile; fileRef = B12345670000000000000002 /* StickerPNGQuantizer.m */; };
+        D15000000000000000000001 /* StickerWebPAnimationEncoder.m in Sources */ = {isa = PBXBuildFile; fileRef = D15000000000000000000002 /* StickerWebPAnimationEncoder.m */; };
         B12345670000000000000003 /* exoquant.c in Sources */ = {isa = PBXBuildFile; fileRef = B12345670000000000000004 /* exoquant.c */; };
         B12345670000000000000007 /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 8A18E2F91FB3B5D00082201D /* libz.tbd */; };
         7DC65736BB7BAE0038C33516 /* SoundData.swift in Sources */ = {isa = PBXBuildFile; fileRef = B74A45AF97FBA3E3D644295D /* SoundData.swift */; };
@@ -61,8 +62,10 @@
 
 /* Begin PBXFileReference section */
         B12345670000000000000002 /* StickerPNGQuantizer.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = StickerPNGQuantizer.m; sourceTree = "<group>"; };
+        D15000000000000000000002 /* StickerWebPAnimationEncoder.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = StickerWebPAnimationEncoder.m; sourceTree = "<group>"; };
         B12345670000000000000004 /* exoquant.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = exoquant.c; sourceTree = "<group>"; };
         B12345670000000000000005 /* StickerPNGQuantizer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = StickerPNGQuantizer.h; sourceTree = "<group>"; };
+        D15000000000000000000003 /* StickerWebPAnimationEncoder.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = StickerWebPAnimationEncoder.h; sourceTree = "<group>"; };
         B12345670000000000000006 /* exoquant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = exoquant.h; sourceTree = "<group>"; };
         8A18E2E31FB3B47A0082201D /* WAStickersThirdParty-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "WAStickersThirdParty-Bridging-Header.h"; sourceTree = "<group>"; };
         8A18E2E41FB3B47B0082201D /* YYImage.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = YYImage.h; sourceTree = "<group>"; };
@@ -172,6 +175,8 @@
             isa = PBXGroup;
             children = (
                 B12345670000000000000002 /* StickerPNGQuantizer.m */,
+                D15000000000000000000002 /* StickerWebPAnimationEncoder.m */,
+                D15000000000000000000003 /* StickerWebPAnimationEncoder.h */,
                 B12345670000000000000005 /* StickerPNGQuantizer.h */,
                 B12345670000000000000004 /* exoquant.c */,
                 B12345670000000000000006 /* exoquant.h */,
@@ -318,6 +323,7 @@
             buildActionMask = 2147483647;
             files = (
                 B12345670000000000000001 /* StickerPNGQuantizer.m in Sources */,
+                D15000000000000000000001 /* StickerWebPAnimationEncoder.m in Sources */,
                 B12345670000000000000003 /* exoquant.c in Sources */,
                 8A18E3351FBA5CA90082201D /* StickerPackManager.swift in Sources */,
                 A1B2C3D40000000000000001 /* StickerLibrary.swift in Sources */,

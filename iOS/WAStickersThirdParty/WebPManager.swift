@@ -49,6 +49,7 @@ class WebPManager {
         guard let decoder = YYImageDecoder(data: data, scale: 1.0) else { return nil }
 
         var images: [UIImage] = []
+        var durations: [Double] = []
         for index in 0..<decoder.frameCount {
             guard let frame = decoder.frame(at: index, decodeForDisplay: true) else {
                 continue
@@ -57,9 +58,32 @@ class WebPManager {
                 continue
             }
             images.append(image)
+            durations.append(decoder.frameDuration(at: index))
         }
         if images.count == 0 {
             return nil
+        }
+        // UIImage.animatedImage assigns equal time to each entry. Resample only
+        // variable-duration animations so merged WebP frames keep their timing.
+        let total = durations.reduce(0, +)
+        if images.count > 1, total.isFinite, total > 0,
+           total <= Double(Limits.MaxAnimatedStickerTotalDurationMS) / 1000 + 0.000001,
+           durations.allSatisfy({ $0.isFinite && $0 >= 0.008 }),
+           durations.contains(where: { abs($0 - durations[0]) > 0.000001 }) {
+            let count = Int(ceil(total / 0.008))
+            var timedImages: [UIImage] = []
+            timedImages.reserveCapacity(count)
+            var index = 0
+            var end = durations[0]
+            for sample in 0..<count {
+                let time = (Double(sample) + 0.5) * total / Double(count)
+                while index + 1 < images.count && time >= end {
+                    index += 1
+                    end += durations[index]
+                }
+                timedImages.append(images[index])
+            }
+            return timedImages
         }
         return images
     }

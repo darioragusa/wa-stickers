@@ -2,6 +2,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 import AVFoundation
 import PhotosUI
+import CoreTransferable
 
 struct StickerPackDetailView: View {
     @State private var pack: StickerPack
@@ -177,14 +178,12 @@ struct StickerPackDetailView: View {
             importTrayPhoto(item)
         }
         .confirmationDialog("Da dove vuoi importare gli sticker?", isPresented: $showingStickerSource, titleVisibility: .visible) {
-            if !pack.animated {
-                Button("Galleria") { showingStickerPhotos = true }
-            }
+            Button("Galleria") { showingStickerPhotos = true }
             Button("File") { showingStickerPicker = true }
             Button("Annulla", role: .cancel) { }
         } message: {
             if pack.animated {
-                Text("Per i pacchetti animati scegli un video o un'immagine animata da File.")
+                Text("Per i pacchetti animati scegli un video o una GIF dalla galleria, oppure un video o un'immagine animata da File.")
             }
         }
         .confirmationDialog("Da dove vuoi scegliere l'icona?", isPresented: $showingTraySource, titleVisibility: .visible) {
@@ -194,10 +193,11 @@ struct StickerPackDetailView: View {
         }
         .photosPicker(isPresented: $showingStickerPhotos, selection: $selectedStickerPhotos,
                       maxSelectionCount: max(1, Limits.MaxStickersPerPack - pack.stickers.count),
-                      selectionBehavior: .ordered, matching: .images)
+                      selectionBehavior: .ordered, matching: pack.animated ? .any(of: [.images, .videos]) : .images,
+                      preferredItemEncoding: .current)
         .photosPicker(isPresented: $showingTrayPhotos, selection: $selectedTrayPhoto, matching: .images)
         .fileImporter(isPresented: $showingStickerPicker,
-                      allowedContentTypes: pack.animated ? [.image, .mpeg4Movie] : [.image],
+                      allowedContentTypes: pack.animated ? [.image, .movie, .video] : [.image],
                       allowsMultipleSelection: true, onCompletion: handleStickerSelection)
         .fileImporter(isPresented: $showingTrayPicker, allowedContentTypes: [.image], allowsMultipleSelection: false, onCompletion: handleTraySelection)
         .sheet(isPresented: $showingImportOptions, onDismiss: {
@@ -213,7 +213,7 @@ struct StickerPackDetailView: View {
                 if importIndex < total {
                     StickerImportOptionsView(count: total, position: importIndex + 1,
                                              animated: pack.animated,
-                                             hasVideo: fileURL?.pathExtension.lowercased() == "mp4",
+                                             hasVideo: fileURL.map { AnimatedStickerImporter.isVideoFile($0) } ?? photo.map { $0.isVideo } ?? false,
                                              fileURL: fileURL, photo: photo) { caption, audio, includeVideoAudio in
                         importSettings.append(ImportSettings(caption: caption, audio: audio, includeVideoAudio: includeVideoAudio))
                         if importIndex + 1 < total {
@@ -324,7 +324,7 @@ struct StickerPackDetailView: View {
                     let options = settings[index]
                     let result = try await Task.detached(priority: .userInitiated) {
                         let (data, type) = try await StickerImageImporter.load(url, animated: animated, caption: options.caption)
-                        let sound = options.includeVideoAudio && url.pathExtension.lowercased() == "mp4"
+                        let sound = options.includeVideoAudio
                             ? try await StickerAudioConverter.opus(from: url) : options.audio
                         return (data, type, sound)
                     }.value
@@ -336,15 +336,39 @@ struct StickerPackDetailView: View {
             for (index, item) in photos.enumerated() {
                 do {
                     let options = settings[urls.count + index]
-                    guard let data = try await item.loadTransferable(type: Data.self) else {
-                        throw LibraryError.unsupportedMedia
+                    if animated {
+                        let url: URL
+                        if item.isVideo {
+                            guard let video = try await item.loadTransferable(type: GalleryVideo.self) else {
+                                throw LibraryError.unsupportedMedia
+                            }
+                            url = video.url
+                        } else {
+                            guard let gif = try await item.loadTransferable(type: GalleryGIF.self) else {
+                                throw LibraryError.unsupportedMedia
+                            }
+                            url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathExtension("gif")
+                            try gif.data.write(to: url, options: .atomic)
+                        }
+                        defer { try? FileManager.default.removeItem(at: url) }
+                        let result = try await Task.detached(priority: .userInitiated) {
+                            let (data, type) = try await StickerImageImporter.load(url, animated: true, caption: options.caption)
+                            let sound = options.includeVideoAudio
+                                ? try await StickerAudioConverter.opus(from: url) : options.audio
+                            return (data, type, sound)
+                        }.value
+                        converted.append(result)
+                    } else {
+                        guard let data = try await item.loadTransferable(type: Data.self) else {
+                            throw LibraryError.unsupportedMedia
+                        }
+                        let sticker = try await Task.detached(priority: .userInitiated) {
+                            try StickerImageImporter.load(data, caption: options.caption)
+                        }.value
+                        converted.append((sticker.0, sticker.1, options.audio))
                     }
-                    let sticker = try await Task.detached(priority: .userInitiated) {
-                        try StickerImageImporter.load(data, caption: options.caption)
-                    }.value
-                    converted.append((sticker.0, sticker.1, options.audio))
                 } catch {
-                    failures.append("Foto \(index + 1): \(error.localizedDescription)")
+                    failures.append("Elemento della galleria \(index + 1): \(error.localizedDescription)")
                 }
             }
 
@@ -438,5 +462,39 @@ struct StickerPackDetailView: View {
         guard Interoperability.canSend(), pack.stickers.count >= Limits.MinStickersPerPack else { return }
         isBusy = true
         pack.sendToWhatsApp { _ in isBusy = false }
+    }
+}
+
+private extension PhotosPickerItem {
+    var isVideo: Bool {
+        supportedContentTypes.contains { $0.conforms(to: .movie) || $0.conforms(to: .video) }
+    }
+}
+
+private struct GalleryVideo: Transferable {
+    let url: URL
+
+    static var transferRepresentation: some TransferRepresentation {
+        FileRepresentation(importedContentType: .movie) { file in
+            try copy(file)
+        }
+        FileRepresentation(importedContentType: .video) { file in
+            try copy(file)
+        }
+    }
+
+    private static func copy(_ file: ReceivedTransferredFile) throws -> GalleryVideo {
+        let ext = file.file.pathExtension.isEmpty ? "mov" : file.file.pathExtension
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathExtension(ext)
+        try FileManager.default.copyItem(at: file.file, to: url)
+        return GalleryVideo(url: url)
+    }
+}
+
+private struct GalleryGIF: Transferable {
+    let data: Data
+
+    static var transferRepresentation: some TransferRepresentation {
+        DataRepresentation(importedContentType: .gif) { GalleryGIF(data: $0) }
     }
 }
